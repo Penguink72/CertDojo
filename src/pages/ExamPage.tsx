@@ -5,12 +5,14 @@ import {useQuizStore} from '../store/useQuizStore';
 import type {LearningFilter, MultipleChoiceQuestion} from '../types';
 import {EmbeddedQuestionImage} from '../components/EmbeddedQuestionImage';
 import {RichText} from '../components/RichText';
+import {QuestionMedia} from '../components/QuestionMedia';
 import {buildOfficialExam, buildCustomExam, customPool, startExam, remainingSeconds, submitExam, updateExam, gradeExam, type ExamState} from '../cert/mockExam/exam.mjs';
 
 function Figures({question}: {question: MultipleChoiceQuestion}) {
     return (
         <>
             <RichText>{question.prompt}</RichText>
+            {question.media && <QuestionMedia media={question.media} />}
             {question.promptImages?.map((src, i) => (
                 <EmbeddedQuestionImage key={src + i} src={src} alt={`題幹圖 ${i + 1}`} />
             ))}

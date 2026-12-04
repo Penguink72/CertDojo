@@ -88,3 +88,10 @@ src/
 ## License
 
 This project is licensed under the [GNU Affero General Public License v3.0](LICENSE).
+
+
+### CertDojo A5/B0
+
+- [模擬考試](docs/CD-A5.md)：正式配額與自訂測驗。
+- [規則解題核心](docs/CD-B0.md)：53 條方向規則，15 道 A13 題目契約。
+- `npm run test:exam`、`npm run test:reasoning` 不需要 npm 第三方依賴。
