@@ -30,11 +30,7 @@ export async function convertQuestion(q, loadImage) {
     }
     const images = q.sourceImages?.length ? q.sourceImages : q.sourceImage ? [q.sourceImage] : [];
     const placeholders = q.options.some((v) => /^圖示選項\s*\d+$/.test(v));
-    if (
-        images.some(
-            (v) => !/^\/question-images\/[A-Za-z0-9_-]+\.png$/.test(v) || /-page-\d+\.png$/.test(v)
-        )
-    ) {
+    if (images.some((v) => !/^\/question-images\/[A-Za-z0-9_-]+\.png$/.test(v) || /-page-\d+\.png$/.test(v))) {
         throw new Error('unsafe or whole-page image; needs original crop review');
     }
     if (q.hasFigure && !images.length) throw new Error('missing figure');
@@ -94,7 +90,9 @@ async function main() {
         raw.length !== 1018 ||
         manifest.questionCount !== raw.length ||
         new Set(raw.map((q) => q.id)).size !== raw.length
-    ) throw new Error('unexpected source revision/count/IDs');
+    ) {
+        throw new Error('unexpected source revision/count/IDs');
+    }
     const sections = new Map(manifest.sections.map((s) => [s.id, s]));
     if (
         raw.some((q) => !sections.has(q.section)) ||
@@ -106,10 +104,9 @@ async function main() {
     const loadImage = async (path) => {
         if (!cache.has(path)) {
             const bytes = await download(path.slice(1));
-            if (
-                bytes.length > 6 * 1024 * 1024 ||
-                bytes.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a'
-            ) throw new Error('invalid PNG: ' + path);
+            if (bytes.length > 6 * 1024 * 1024 - 32 || bytes.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a') {
+                throw new Error('invalid PNG: ' + path);
+            }
             cache.set(path, 'data:image/png;base64,' + bytes.toString('base64'));
         }
         return cache.get(path);
@@ -125,12 +122,14 @@ async function main() {
     }
     const out = resolve(process.argv[2] ?? 'generated/indoor-wiring-c');
     await mkdir(out, {recursive: true});
-    await writeFile(resolve(out, 'audit.json'), JSON.stringify({
-        source: SOURCE, manifest, total: raw.length, converted: converted.length, quarantined
-    }, null, 4));
-    await writeFile(resolve(out, 'candidate.json'), JSON.stringify({
-        requizleSubjectExport: 1, subject: makeSubject(converted, manifest, false)
-    }));
+    await writeFile(
+        resolve(out, 'audit.json'),
+        JSON.stringify({source: SOURCE, manifest, total: raw.length, converted: converted.length, quarantined}, null, 4)
+    );
+    await writeFile(
+        resolve(out, 'candidate.json'),
+        JSON.stringify({requizleSubjectExport: 1, subject: makeSubject(converted, manifest, false)})
+    );
     await writeFile(resolve(out, 'source-questions.json'), JSON.stringify(raw));
     console.log(`Converted ${converted.length}/${raw.length}; quarantine: ${quarantined.length}`);
     if (quarantined.length) process.exitCode = 1;

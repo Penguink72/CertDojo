@@ -37,8 +37,12 @@ test('prompt figure and rejection of whole page, missing image and invalid answe
     await assert.rejects(convertQuestion({...q, answers: [0]}, image));
 });
 test('five pilot items keep exact source IDs, answers and image indices', async () => {
-    const source = JSON.parse(await readFile(new URL('../public/banks/indoor-wiring-c/pilot-source.json', import.meta.url)));
-    const {subject} = JSON.parse(await readFile(new URL('../public/banks/indoor-wiring-c/pilot.json', import.meta.url)));
+    const source = JSON.parse(
+        await readFile(new URL('../public/banks/indoor-wiring-c/pilot-source.json', import.meta.url))
+    );
+    const {subject} = JSON.parse(
+        await readFile(new URL('../public/banks/indoor-wiring-c/pilot.json', import.meta.url))
+    );
     const questions = subject.topics.flatMap((t) => t.questions);
     assert.equal(questions.length, 5);
     for (const original of source.questions) {
@@ -51,5 +55,6 @@ test('five pilot items keep exact source IDs, answers and image indices', async 
             assert.equal(img.startsWith('data:image/png;base64,iVBORw0KGgo'), true);
         }
     }
-    assert.equal(makeSubject(questions, {sections: subject.topics.map((t) => ({id: t.id, titleZh: t.name}))}, true).id, subject.id);
+    const sections = subject.topics.map((t) => ({id: t.id, titleZh: t.name}));
+    assert.equal(makeSubject(questions, {sections}, true).id, subject.id);
 });
