@@ -1,4 +1,5 @@
 import React, {useRef, useState} from 'react';
+import {IndoorWiringBankInstall} from './IndoorWiringBankInstall';
 import {clsx} from 'clsx';
 import {AlertCircle, ExternalLink, Upload} from 'lucide-react';
 import {IMPORT_FILE_TYPES, type useImportWorkflow} from './useImportWorkflow';
@@ -48,6 +49,7 @@ export const ImportPanel: React.FC<ImportPanelProps> = ({
 
     return (
         <>
+            <IndoorWiringBankInstall />
             <div className="bg-blue-50 dark:bg-blue-900/20 p-3 rounded-lg text-sm text-blue-700 dark:text-blue-300 space-y-2">
                 <div className="flex items-start gap-2">
                     <AlertCircle size={18} className="mt-0.5 shrink-0" />
