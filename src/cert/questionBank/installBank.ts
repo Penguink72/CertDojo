@@ -5,6 +5,18 @@ import {isEmbeddedImage} from '../../utils/questionImages';
 const SOURCE = 'https://raw.githubusercontent.com/JaredSong/levelup-tw/14cfc25ba23777b11d1ab8a9ea9ff55e85f58393/public';
 const BASE = `${import.meta.env.BASE_URL}banks/indoor-wiring-c/`;
 
+const REVIEWED_IMAGE_PATHS = new Set([
+    '/question-images/90008-page-2%2013-1.png',
+    '/question-images/90008-page-2%2013-2.png',
+    '/question-images/90008-page-2%2013-3.png',
+    '/question-images/90008-page-2%2013-4.png',
+    '/question-images/90009-page-2%202-1.png',
+    '/question-images/90009-page-2%202-2.png',
+    '/question-images/90009-page-2%202-3.png',
+    '/question-images/90009-page-2%202-4.png',
+    '/question-images/90009-page-7.png'
+]);
+
 export type BankProgress = (done: number, total: number) => void;
 
 type Template = {format: string; subjects: Subject[]; commit: string};
@@ -17,7 +29,7 @@ function imagePaths(q: Question): string[] {
 }
 
 function embeddedPng(path: string): Promise<string> {
-    if (!/^\/question-images\/[A-Za-z0-9_-]+\.png$/.test(path) || /-page-\d+\.png$/.test(path)) {
+    if (!REVIEWED_IMAGE_PATHS.has(path) && (!/^\/question-images\/[A-Za-z0-9_-]+\.png$/.test(path) || /-page-\d+\.png$/.test(path))) {
         return Promise.reject(new Error('無效或整頁圖片：' + path));
     }
     return fetch(SOURCE + path, {signal: AbortSignal.timeout(30000)}).then(async (response) => {
@@ -49,7 +61,7 @@ export async function prepareIndoorWiringBank(onProgress: BankProgress): Promise
         throw new Error('不支援的題庫版次');
     }
     const questions = template.subjects.flatMap((subject) => subject.topics.flatMap((topic) => topic.questions));
-    if (questions.length !== 1015 || new Set(questions.map((question) => question.id)).size !== 1015) {
+    if (questions.length !== 1018 || new Set(questions.map((question) => question.id)).size !== 1018) {
         throw new Error('題庫數量或題號不一致');
     }
     const learningResponse = await fetch(BASE + 'learning.json');

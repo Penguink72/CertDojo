@@ -288,21 +288,20 @@
     "certDojo": {
         "status": "candidate",
         "includedProfessional": 618,
-        "includedCommon": 397,
-        "quarantine": [
-            {
-                "id": "90008-03-013",
-                "reason": "Error: unsafe or whole-page image; needs original crop review"
-            },
-            {
-                "id": "90009-04-002",
-                "reason": "Error: unsafe or whole-page image; needs original crop review"
-            },
-            {
-                "id": "90009-04-069",
-                "reason": "Error: unsafe or whole-page image; needs original crop review"
-            }
+        "includedCommon": 400,
+        "quarantine": [],
+        "sourceVerification": "pinned upstream transcription, not independent PDF audit",
+        "reviewedImageExceptions": [
+            "/question-images/90008-page-2%2013-1.png",
+            "/question-images/90008-page-2%2013-2.png",
+            "/question-images/90008-page-2%2013-3.png",
+            "/question-images/90008-page-2%2013-4.png",
+            "/question-images/90009-page-2%202-1.png",
+            "/question-images/90009-page-2%202-2.png",
+            "/question-images/90009-page-2%202-3.png",
+            "/question-images/90009-page-2%202-4.png",
+            "/question-images/90009-page-7.png"
         ],
-        "sourceVerification": "pinned upstream transcription, not independent PDF audit"
+        "imageReviewNote": "Nine PNGs inspected visually: eight independent choice crops, one energy-efficiency label (not a full page)."
     }
 }

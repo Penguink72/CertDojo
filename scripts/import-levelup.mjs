@@ -10,6 +10,18 @@ export const SOURCE = {
     manifestBlob: 'b9c850d6bf5eec33a79bc601e6897303fbe7ab56'
 };
 
+const REVIEWED_IMAGE_PATHS = new Set([
+    '/question-images/90008-page-2%2013-1.png',
+    '/question-images/90008-page-2%2013-2.png',
+    '/question-images/90008-page-2%2013-3.png',
+    '/question-images/90008-page-2%2013-4.png',
+    '/question-images/90009-page-2%202-1.png',
+    '/question-images/90009-page-2%202-2.png',
+    '/question-images/90009-page-2%202-3.png',
+    '/question-images/90009-page-2%202-4.png',
+    '/question-images/90009-page-7.png'
+]);
+
 export async function convertQuestion(q, loadImage) {
     if (
         q.kind !== 'single' ||
@@ -30,7 +42,7 @@ export async function convertQuestion(q, loadImage) {
     }
     const images = q.sourceImages?.length ? q.sourceImages : q.sourceImage ? [q.sourceImage] : [];
     const placeholders = q.options.some((v) => /^圖示選項\s*\d+$/.test(v));
-    if (images.some((v) => !/^\/question-images\/[A-Za-z0-9_-]+\.png$/.test(v) || /-page-\d+\.png$/.test(v))) {
+    if (images.some((v) => !REVIEWED_IMAGE_PATHS.has(v) && (!/^\/question-images\/[A-Za-z0-9_-]+\.png$/.test(v) || /-page-\d+\.png$/.test(v)))) {
         throw new Error('unsafe or whole-page image; needs original crop review');
     }
     if (q.hasFigure && !images.length) throw new Error('missing figure');

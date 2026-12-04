@@ -13,7 +13,7 @@ export function IndoorWiringBankInstall() {
         try {
             const subjects = await prepareIndoorWiringBank((done, total) => setStatus(`取得原圖：${done}/${total}`));
             importSubjects(subjects);
-            setStatus('已匯入專業 618 題及共同科目 397 題。');
+            setStatus('已匯入專業 618 題及共同科目 400 題。');
         } catch (error) {
             setStatus(error instanceof Error ? error.message : '匯入失敗，請重試');
         } finally {
@@ -25,10 +25,10 @@ export function IndoorWiringBankInstall() {
         <div className="space-y-2 rounded-lg border border-slate-300 dark:border-slate-600 p-3">
             <p className="font-semibold">丙級室內配線題庫</p>
             <p className="text-xs">
-                A13 專業 618 題、116 年共同科目候選 397 題。另 3 題整頁圖待裁切。首次安裝需要網路。
+                A13 專業 618 題、116 年共同科目候選 400 題。首次安裝需要網路。
             </p>
             <button type="button" disabled={busy} onClick={() => void install()} className="btn-primary w-full">
-                {busy ? '匯入中…' : '安裝 1,015 題（含原圖）'}
+                {busy ? '匯入中…' : '安裝 1,018 題（含原圖）'}
             </button>
             <a
                 href={`${import.meta.env.BASE_URL}banks/indoor-wiring-c/text-only.json`}

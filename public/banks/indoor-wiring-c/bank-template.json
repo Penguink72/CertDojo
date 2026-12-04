@@ -8421,7 +8421,7 @@
         },
         {
             "id": "indoor-wiring-common-116",
-            "name": "共同科目（116 年版候選・397/400）",
+            "name": "共同科目（116 年版候選）",
             "topics": [
                 {
                     "id": "90006-01",
@@ -11196,6 +11196,25 @@
                             "answerIndex": 1
                         },
                         {
+                            "id": "90008-03-013",
+                            "type": "multiple_choice",
+                            "topicId": "90008-03",
+                            "prompt": "下列何者為環保標章？",
+                            "choices": [
+                                "圖示選項 1",
+                                "圖示選項 2",
+                                "圖示選項 3",
+                                "圖示選項 4"
+                            ],
+                            "answerIndex": 0,
+                            "choiceImages": [
+                                "/question-images/90008-page-2%2013-1.png",
+                                "/question-images/90008-page-2%2013-2.png",
+                                "/question-images/90008-page-2%2013-3.png",
+                                "/question-images/90008-page-2%2013-4.png"
+                            ]
+                        },
+                        {
                             "id": "90008-03-014",
                             "type": "multiple_choice",
                             "topicId": "90008-03",
@@ -12346,6 +12365,25 @@
                             "answerIndex": 0
                         },
                         {
+                            "id": "90009-04-002",
+                            "type": "multiple_choice",
+                            "topicId": "90009-04",
+                            "prompt": "下列何者為節能標章？",
+                            "choices": [
+                                "圖示選項 1",
+                                "圖示選項 2",
+                                "圖示選項 3",
+                                "圖示選項 4"
+                            ],
+                            "answerIndex": 1,
+                            "choiceImages": [
+                                "/question-images/90009-page-2%202-1.png",
+                                "/question-images/90009-page-2%202-2.png",
+                                "/question-images/90009-page-2%202-3.png",
+                                "/question-images/90009-page-2%202-4.png"
+                            ]
+                        },
+                        {
                             "id": "90009-04-003",
                             "type": "multiple_choice",
                             "topicId": "90009-04",
@@ -13204,6 +13242,22 @@
                             "answerIndex": 1
                         },
                         {
+                            "id": "90009-04-069",
+                            "type": "multiple_choice",
+                            "topicId": "90009-04",
+                            "prompt": "如下圖示為",
+                            "choices": [
+                                "省水標章",
+                                "環保標章",
+                                "奈米標章",
+                                "能源效率標示"
+                            ],
+                            "answerIndex": 3,
+                            "promptImages": [
+                                "/question-images/90009-page-7.png"
+                            ]
+                        },
+                        {
                             "id": "90009-04-070",
                             "type": "multiple_choice",
                             "topicId": "90009-04",
@@ -13614,108 +13668,5 @@
             ]
         }
     ],
-    "quarantine": [
-        {
-            "id": "90008-03-013",
-            "reason": "Error: unsafe or whole-page image; needs original crop review",
-            "source": {
-                "id": "90008-03-013",
-                "subjectCode": "90008",
-                "subjectTitle": "環境保護─共用工作項目",
-                "sourceGroup": "general-common",
-                "section": "90008-03",
-                "sectionTitle": "環境保護",
-                "number": 13,
-                "kind": "single",
-                "prompt": "下列何者為環保標章？",
-                "options": [
-                    "圖示選項 1",
-                    "圖示選項 2",
-                    "圖示選項 3",
-                    "圖示選項 4"
-                ],
-                "answers": [
-                    1
-                ],
-                "sourcePage": 2,
-                "hasFigure": true,
-                "examId": "indoor-wiring-c",
-                "sourceImage": "/question-images/90008-page-2%2013-1.png",
-                "sourceImages": [
-                    "/question-images/90008-page-2%2013-1.png",
-                    "/question-images/90008-page-2%2013-2.png",
-                    "/question-images/90008-page-2%2013-3.png",
-                    "/question-images/90008-page-2%2013-4.png"
-                ],
-                "sourcePageImage": "/question-pages/90008-page-2.jpg"
-            }
-        },
-        {
-            "id": "90009-04-002",
-            "reason": "Error: unsafe or whole-page image; needs original crop review",
-            "source": {
-                "id": "90009-04-002",
-                "subjectCode": "90009",
-                "subjectTitle": "節能減碳─共用工作項目",
-                "sourceGroup": "general-common",
-                "section": "90009-04",
-                "sectionTitle": "節能減碳",
-                "number": 2,
-                "kind": "single",
-                "prompt": "下列何者為節能標章？",
-                "options": [
-                    "圖示選項 1",
-                    "圖示選項 2",
-                    "圖示選項 3",
-                    "圖示選項 4"
-                ],
-                "answers": [
-                    2
-                ],
-                "sourcePage": 2,
-                "hasFigure": true,
-                "examId": "indoor-wiring-c",
-                "sourceImage": "/question-images/90009-page-2%202-1.png",
-                "sourceImages": [
-                    "/question-images/90009-page-2%202-1.png",
-                    "/question-images/90009-page-2%202-2.png",
-                    "/question-images/90009-page-2%202-3.png",
-                    "/question-images/90009-page-2%202-4.png"
-                ],
-                "sourcePageImage": "/question-pages/90009-page-2.jpg"
-            }
-        },
-        {
-            "id": "90009-04-069",
-            "reason": "Error: unsafe or whole-page image; needs original crop review",
-            "source": {
-                "id": "90009-04-069",
-                "subjectCode": "90009",
-                "subjectTitle": "節能減碳─共用工作項目",
-                "sourceGroup": "general-common",
-                "section": "90009-04",
-                "sectionTitle": "節能減碳",
-                "number": 69,
-                "kind": "single",
-                "prompt": "如下圖示為",
-                "options": [
-                    "省水標章",
-                    "環保標章",
-                    "奈米標章",
-                    "能源效率標示"
-                ],
-                "answers": [
-                    4
-                ],
-                "sourcePage": 7,
-                "hasFigure": true,
-                "examId": "indoor-wiring-c",
-                "sourceImage": "/question-images/90009-page-7.png",
-                "sourceImages": [
-                    "/question-images/90009-page-7.png"
-                ],
-                "sourcePageImage": "/question-pages/90009-page-7.jpg"
-            }
-        }
-    ]
+    "quarantine": []
 }

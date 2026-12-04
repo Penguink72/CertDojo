@@ -17,8 +17,11 @@ export const getActiveQuestions = (
     return subject.topics
         .filter((t) => effectiveTopicIds.includes(t.id))
         .flatMap((t) => t.questions)
-        .filter((q) => learningFilter === 'all' ||
-            (learningFilter === 'unclassified' ? !q.learningLevel : q.learningLevel === learningFilter));
+        .filter(
+            (q) =>
+                learningFilter === 'all' ||
+                (learningFilter === 'unclassified' ? !q.learningLevel : q.learningLevel === learningFilter)
+        );
 };
 
 export const generateQueue = (

@@ -58,3 +58,21 @@ test('five pilot items keep exact source IDs, answers and image indices', async 
     const sections = subject.topics.map((t) => ({id: t.id, titleZh: t.name}));
     assert.equal(makeSubject(questions, {sections}, true).id, subject.id);
 });
+
+
+test('all 1,018 source records can be converted without losing answers or image positions', async () => {
+    const source = JSON.parse(
+        await readFile(new URL('../public/banks/indoor-wiring-c/source-questions.json', import.meta.url))
+    );
+    const template = JSON.parse(
+        await readFile(new URL('../public/banks/indoor-wiring-c/bank-template.json', import.meta.url))
+    );
+    const questions = template.subjects.flatMap((subject) => subject.topics.flatMap((topic) => topic.questions));
+    const byId = new Map(questions.map((question) => [question.id, question]));
+    assert.equal(source.length, 1018);
+    assert.equal(byId.size, 1018);
+    assert.deepEqual(template.quarantine, []);
+    for (const original of source) {
+        assert.deepEqual(await convertQuestion(original, image), byId.get(original.id));
+    }
+});

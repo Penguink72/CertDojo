@@ -165,11 +165,12 @@ function sanitizeSessionState(session: unknown, subjects: Subject[]): SessionSta
             : 'all';
     const questionIds = new Set(
         subject?.topics
-            .filter((t) => !Array.isArray(input.selectedTopicIds) || !input.selectedTopicIds.length ||
-                input.selectedTopicIds.includes(t.id))
             .flatMap((t) => t.questions)
-            .filter((q) => learningFilter === 'all' ||
-                (learningFilter === 'unclassified' ? !q.learningLevel : q.learningLevel === learningFilter))
+            .filter(
+                (q) =>
+                    learningFilter === 'all' ||
+                    (learningFilter === 'unclassified' ? !q.learningLevel : q.learningLevel === learningFilter)
+            )
             .map((q) => q.id) ?? []
     );
     const knownIds = (value: unknown, known: Set<string>) =>
