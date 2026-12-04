@@ -246,7 +246,7 @@ export const QuestionCard: React.FC<Props> = ({question, onFeedbackVisibilityCha
             <div className="p-6 md:p-8 border-b border-slate-100 dark:border-slate-700 bg-gradient-to-b from-white to-slate-50/50 dark:from-slate-800 dark:to-slate-900/50">
                 <div className="flex justify-between items-start gap-4 mb-4">
                     <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium uppercase bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300">
-                        {typeLabel}
+                        {typeLabel}{question.learningLevel ? ' · ' + question.learningLevel : ''}
                     </span>
                     {!hasSubmitted && (
                         <button

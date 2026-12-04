@@ -1,0 +1,3927 @@
+{
+    "revision": "007003A13",
+    "classificationStatus": "historical-candidate",
+    "levels": {
+        "L1": "直接辨識",
+        "L2": "單一關係或一步換算",
+        "L3": "多步推導"
+    },
+    "stages": [
+        {
+            "id": 1,
+            "topics": [
+                "00700-03",
+                "00700-11",
+                "00700-08"
+            ],
+            "questionCount": 160
+        },
+        {
+            "id": 2,
+            "topics": [
+                "00700-04",
+                "00700-15",
+                "00700-13"
+            ],
+            "questionCount": 85
+        },
+        {
+            "id": 3,
+            "topics": [
+                "00700-01",
+                "00700-02",
+                "00700-05",
+                "00700-06",
+                "00700-07",
+                "00700-09",
+                "00700-10",
+                "00700-12",
+                "00700-14",
+                "00700-16",
+                "00700-17",
+                "00700-18",
+                "00700-19"
+            ],
+            "questionCount": 373
+        }
+    ],
+    "questions": {
+        "00700-01-004": {
+            "level": "L2",
+            "origin": "history-reviewed-example",
+            "line": 5271,
+            "answerIndex": 0,
+            "match": "source prompt/options and arithmetic checked",
+            "explanation": "比例尺 1:100 表示圖面長度為實際長度的 1/100，因此實長＝圖長×100。",
+            "knowledgeId": "scale"
+        },
+        "00700-01-021": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5700,
+            "answerIndex": 2,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-01-022": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5701,
+            "answerIndex": 1,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-01-023": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5702,
+            "answerIndex": 3,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-01-024": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5703,
+            "answerIndex": 1,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-01-025": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5704,
+            "answerIndex": 3,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-01-026": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5705,
+            "answerIndex": 0,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-01-027": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5706,
+            "answerIndex": 1,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-01-028": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5707,
+            "answerIndex": 1,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-01-029": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5708,
+            "answerIndex": 2,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-01-030": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5709,
+            "answerIndex": 3,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-01-031": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5710,
+            "answerIndex": 1,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-01-032": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5711,
+            "answerIndex": 3,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-01-033": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5712,
+            "answerIndex": 0,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-01-034": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5713,
+            "answerIndex": 1,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-01-035": {
+            "level": "L2",
+            "origin": "history-reviewed-example",
+            "answerIndex": 1,
+            "explanation": "10 mm × 100＝1000 mm＝1 m。先乘比例尺，再換成題目要求的公尺。",
+            "knowledgeId": "scale",
+            "match": "source prompt/options and arithmetic checked"
+        },
+        "00700-01-036": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5738,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-01-037": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5714,
+            "answerIndex": 0,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-01-038": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5715,
+            "answerIndex": 2,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-01-039": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5716,
+            "answerIndex": 3,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-01-040": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5717,
+            "answerIndex": 2,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-01-041": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5739,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-01-042": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5718,
+            "answerIndex": 1,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-01-043": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5719,
+            "answerIndex": 0,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-01-044": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5720,
+            "answerIndex": 3,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-01-045": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5747,
+            "answerIndex": 0,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-01-046": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5749,
+            "answerIndex": 1,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-01-047": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5750,
+            "answerIndex": 2,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-01-048": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5721,
+            "answerIndex": 0,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-01-049": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5722,
+            "answerIndex": 1,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-02-002": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5874,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-02-003": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5875,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-02-004": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5876,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-02-005": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5877,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-02-006": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5878,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-02-009": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5879,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-02-010": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5880,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-02-011": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5881,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-02-012": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5882,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-02-014": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5884,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-02-015": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5885,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-02-016": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5886,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-02-018": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5888,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-02-020": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5896,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-02-023": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5899,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-02-024": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5900,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-02-025": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5901,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-02-026": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5902,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-02-027": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5903,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-02-028": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5904,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-02-029": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5905,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-02-030": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5906,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-02-031": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5907,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-02-033": {
+            "level": "L1",
+            "origin": "history",
+            "line": 5909,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-03-001": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6118,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-03-002": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6119,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-03-003": {
+            "level": "L2",
+            "origin": "history",
+            "line": 6164,
+            "answerIndex": 1,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-03-004": {
+            "level": "L2",
+            "origin": "history",
+            "line": 6165,
+            "answerIndex": 3,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-03-005": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6120,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-03-007": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6122,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-03-008": {
+            "level": "L2",
+            "origin": "history",
+            "line": 6166,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-03-009": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6123,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-03-010": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6143,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-03-011": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6144,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-03-013": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6145,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-03-015": {
+            "level": "L2",
+            "origin": "history",
+            "line": 6167,
+            "answerIndex": 1,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-03-016": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6124,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-03-017": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6125,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-03-018": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6126,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-03-019": {
+            "level": "L2",
+            "origin": "history-reviewed-example",
+            "line": 6168,
+            "answerIndex": 1,
+            "match": "source prompt/options and arithmetic checked",
+            "explanation": "電阻檔實際值＝指針讀值×倍率。50×10＝500 Ω。",
+            "knowledgeId": "meter-range"
+        },
+        "00700-03-020": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6147,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-03-021": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6148,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-03-022": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6127,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-03-023": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6128,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-03-024": {
+            "level": "L2",
+            "origin": "history",
+            "line": 6169,
+            "answerIndex": 0,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-03-025": {
+            "level": "L3",
+            "origin": "history-reviewed-example",
+            "answerIndex": 3,
+            "explanation": "滿刻度電流 0.1 A 流過 9 Ω 表頭，壓降 0.9 V。分流器電流 1−0.1＝0.9 A，並聯等電壓，所以 R＝0.9/0.9＝1 Ω。",
+            "knowledgeId": "shunt",
+            "match": "source prompt/options and arithmetic checked"
+        },
+        "00700-03-026": {
+            "level": "L3",
+            "origin": "history-reviewed-example",
+            "answerIndex": 3,
+            "explanation": "表頭電流 0.01 A、內阻 1 Ω，壓降 0.01 V。分流器 1/9 Ω 的電流為 0.09 A；總電流 0.1 A＝100 mA。",
+            "knowledgeId": "shunt",
+            "match": "source prompt/options and arithmetic checked"
+        },
+        "00700-03-027": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6149,
+            "answerIndex": 1,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-03-028": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6150,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-03-029": {
+            "level": "L2",
+            "origin": "history",
+            "line": 6170,
+            "answerIndex": 0,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-03-030": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6129,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-03-031": {
+            "level": "L2",
+            "origin": "history-reviewed-example",
+            "answerIndex": 1,
+            "explanation": "串聯交流阻抗大小 Z＝√(R²＋X²)＝√(3²＋4²)＝5 Ω；電阻與電抗不能直接相加。",
+            "knowledgeId": "impedance",
+            "match": "source prompt/options and arithmetic checked"
+        },
+        "00700-03-032": {
+            "level": "L2",
+            "origin": "history-reviewed-example",
+            "answerIndex": 3,
+            "explanation": "CT 倍率＝100/5＝20；一次側電流＝2×20＝40 A。",
+            "knowledgeId": "ct-ratio",
+            "match": "source prompt/options and arithmetic checked"
+        },
+        "00700-03-033": {
+            "level": "L2",
+            "origin": "history-reviewed-example",
+            "answerIndex": 1,
+            "explanation": "CT 二次負擔 S＝I²|Z|＝5²×0.4＝10 VA，注意是伏安而非電能。",
+            "knowledgeId": "ct-burden",
+            "match": "source prompt/options and arithmetic checked"
+        },
+        "00700-03-034": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6488,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-03-035": {
+            "level": "L2",
+            "origin": "history-reviewed-example",
+            "answerIndex": 0,
+            "explanation": "並聯總電阻的倒數＝1/2＋1/4＋1/4＝1，因此總電阻 1 Ω。",
+            "knowledgeId": "parallel-resistance",
+            "match": "source prompt/options and arithmetic checked"
+        },
+        "00700-03-036": {
+            "level": "L2",
+            "origin": "history-reviewed-example",
+            "answerIndex": 0,
+            "explanation": "已知直流電壓 V＝100 V、電阻 R＝20 Ω。求電流 I，使用 I＝V/R＝100/20＝5 A。",
+            "knowledgeId": "ohm-law",
+            "match": "source prompt/options and arithmetic checked"
+        },
+        "00700-03-037": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6489,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-03-038": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6490,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-03-039": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6491,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-03-040": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6492,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-03-041": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6493,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-03-042": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6494,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-03-043": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6495,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-03-044": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6496,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-03-045": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6497,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-03-046": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6527,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-03-047": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6528,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-03-048": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6529,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-03-049": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6530,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-03-050": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6531,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-03-051": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6532,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-03-052": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6533,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-03-053": {
+            "level": "L3",
+            "origin": "history-reviewed-example",
+            "answerIndex": 0,
+            "explanation": "PT 倍率＝3300/110＝30，CT 倍率＝50/5＝10；瓦特表實際量測值乘 30×10＝300。",
+            "knowledgeId": "ct-pt-power",
+            "match": "source prompt/options and arithmetic checked"
+        },
+        "00700-03-054": {
+            "level": "L3",
+            "origin": "history-reviewed-example",
+            "answerIndex": 1,
+            "explanation": "量程由 150 V 加倍到 300 V，滿刻度電流維持不變，總電阻須加倍為 340 kΩ。外加串聯電阻＝340−170＝170 kΩ。",
+            "knowledgeId": "voltmeter-range",
+            "match": "source prompt/options and arithmetic checked"
+        },
+        "00700-03-055": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6556,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-03-056": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6557,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-03-057": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6558,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-03-058": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6559,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-03-059": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6560,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-03-060": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6561,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-03-061": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6562,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-04-001": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6850,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-04-002": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6851,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-04-003": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6852,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-04-004": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6853,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-04-005": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6854,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-04-006": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6855,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-04-007": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6856,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-04-008": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6857,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-04-009": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6858,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-04-010": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6859,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-04-012": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6861,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-04-013": {
+            "level": "L2",
+            "origin": "history",
+            "line": 6887,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-04-014": {
+            "level": "L2",
+            "origin": "history",
+            "line": 6888,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-04-015": {
+            "level": "L2",
+            "origin": "history",
+            "line": 6889,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-04-016": {
+            "level": "L2",
+            "origin": "history",
+            "line": 6890,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-04-017": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6891,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-04-018": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6892,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-04-019": {
+            "level": "L2",
+            "origin": "history",
+            "line": 6893,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-04-020": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6894,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-04-021": {
+            "level": "L2",
+            "origin": "history",
+            "line": 6895,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-04-022": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6978,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-04-023": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6979,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-04-024": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6980,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-04-025": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6981,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-04-026": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6982,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-04-027": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6983,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-04-029": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6985,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-04-030": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6986,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-04-031": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6987,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-04-032": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6988,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-04-033": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6989,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-04-034": {
+            "level": "L1",
+            "origin": "history",
+            "line": 6990,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-04-035": {
+            "level": "L2",
+            "origin": "history",
+            "line": 6991,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-05-001": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7174,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-05-002": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7175,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-05-003": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7176,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-05-004": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7177,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-05-005": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7178,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-05-006": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7179,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-05-007": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7180,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-05-009": {
+            "level": "L2",
+            "origin": "history",
+            "line": 7182,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-05-010": {
+            "level": "L2",
+            "origin": "history",
+            "line": 7221,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-05-011": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7222,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-05-012": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7223,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-05-013": {
+            "level": "L2",
+            "origin": "history",
+            "line": 7224,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-05-014": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7225,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-05-015": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7226,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-05-016": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7227,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-05-017": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7228,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-06-011": {
+            "level": "L2",
+            "origin": "history",
+            "line": 7443,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-06-012": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7444,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-06-013": {
+            "level": "L2",
+            "origin": "history",
+            "line": 7445,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-06-014": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7446,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-06-015": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7447,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-06-016": {
+            "level": "L2",
+            "origin": "history",
+            "line": 7448,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-06-017": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7449,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-06-018": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7450,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-06-019": {
+            "level": "L2",
+            "origin": "history",
+            "line": 7451,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-06-020": {
+            "level": "L2",
+            "origin": "history",
+            "line": 7452,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-06-021": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7509,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-06-023": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7511,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-06-024": {
+            "level": "L2",
+            "origin": "history",
+            "line": 7512,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-06-025": {
+            "level": "L2",
+            "origin": "history",
+            "line": 7513,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-06-026": {
+            "level": "L2",
+            "origin": "history",
+            "line": 7514,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-06-027": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7515,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-06-028": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7516,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-06-029": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7517,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-06-030": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7518,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-06-031": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7519,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-06-032": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7520,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-07-001": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7698,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-07-002": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7699,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-07-003": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7700,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-07-004": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7701,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-07-005": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7702,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-07-006": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7703,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-07-007": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7704,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-07-008": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7705,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-07-009": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7706,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-07-010": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7707,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-07-011": {
+            "level": "L2",
+            "origin": "history",
+            "line": 7730,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-07-012": {
+            "level": "L2",
+            "origin": "history",
+            "line": 7731,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-07-013": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7732,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-07-014": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7733,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-07-015": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7734,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-07-016": {
+            "level": "L2",
+            "origin": "history",
+            "line": 7735,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-07-017": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7736,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-07-018": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7737,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-07-019": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7738,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-07-020": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7739,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-07-021": {
+            "level": "L2",
+            "origin": "history",
+            "line": 7772,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-07-022": {
+            "level": "L2",
+            "origin": "history",
+            "line": 7773,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-07-023": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7774,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-07-024": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7775,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-07-025": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7776,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-07-026": {
+            "level": "L2",
+            "origin": "history",
+            "line": 7777,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-07-027": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7778,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-07-028": {
+            "level": "L2",
+            "origin": "history",
+            "line": 7779,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-07-029": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7780,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-07-030": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7781,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-07-031": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7823,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-07-032": {
+            "level": "L2",
+            "origin": "history",
+            "line": 7824,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-07-033": {
+            "level": "L2",
+            "origin": "history",
+            "line": 7825,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-07-034": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7826,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-07-035": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7827,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-07-036": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7828,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-07-037": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7829,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-07-038": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7830,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-07-039": {
+            "level": "L2",
+            "origin": "history",
+            "line": 7831,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-07-040": {
+            "level": "L1",
+            "origin": "history",
+            "line": 7832,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-08-001": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8038,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-08-002": {
+            "level": "L1",
+            "origin": "history-reviewed-example",
+            "line": 8039,
+            "answerIndex": 2,
+            "match": "source prompt/options and arithmetic checked",
+            "explanation": "AT：跳脫容量（Ampere Trip）；與 AF 框架容量、IC 啟斷容量區分。",
+            "knowledgeId": "breaker-ratings"
+        },
+        "00700-08-003": {
+            "level": "L1",
+            "origin": "history-reviewed-example",
+            "line": 8040,
+            "answerIndex": 1,
+            "match": "source prompt/options and arithmetic checked",
+            "explanation": "AF：框架容量（Ampere Frame）；不是跳脫容量 AT 或啟斷容量 IC。",
+            "knowledgeId": "breaker-ratings"
+        },
+        "00700-08-004": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8041,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-08-005": {
+            "level": "L2",
+            "origin": "history",
+            "line": 8042,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-08-006": {
+            "level": "L1",
+            "origin": "history-reviewed-example",
+            "line": 8043,
+            "answerIndex": 0,
+            "match": "source prompt/options and arithmetic checked",
+            "explanation": "IC：啟斷容量（Interrupting Capacity），表示切斷故障電流的能力，與正常額定電流不同。",
+            "knowledgeId": "breaker-ratings"
+        },
+        "00700-08-007": {
+            "level": "L2",
+            "origin": "history",
+            "line": 8044,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-08-008": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8045,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-08-009": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8046,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-08-010": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8047,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-08-011": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8107,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-08-013": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8109,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-08-014": {
+            "level": "L2",
+            "origin": "history",
+            "line": 8110,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-08-015": {
+            "level": "L2",
+            "origin": "history",
+            "line": 8124,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-08-016": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8125,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-08-018": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8127,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-08-019": {
+            "level": "L2",
+            "origin": "history",
+            "line": 8128,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-08-020": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8129,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-08-021": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8130,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-08-022": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8131,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-08-023": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8132,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-08-024": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8133,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-08-026": {
+            "level": "L2",
+            "origin": "history",
+            "line": 8169,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-08-027": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8170,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-08-028": {
+            "level": "L2",
+            "origin": "history",
+            "line": 8171,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-08-029": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8172,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-08-030": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8173,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-08-031": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8174,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-08-032": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8175,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-09-001": {
+            "level": "L2",
+            "origin": "history",
+            "line": 8349,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-09-002": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8350,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-09-003": {
+            "level": "L2",
+            "origin": "history",
+            "line": 8351,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-09-004": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8352,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-09-005": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8353,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-09-006": {
+            "level": "L2",
+            "origin": "history",
+            "line": 8354,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-09-007": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8355,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-09-008": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8356,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-09-009": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8357,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-09-010": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8358,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-09-011": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8359,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-09-012": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8360,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-09-013": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8404,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-09-014": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8405,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-09-015": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8406,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-09-016": {
+            "level": "L2",
+            "origin": "history",
+            "line": 8407,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-09-017": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8408,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-09-018": {
+            "level": "L2",
+            "origin": "history",
+            "line": 8409,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-09-019": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8410,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-09-020": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8411,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-09-021": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8412,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-09-022": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8413,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-09-023": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8414,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-09-024": {
+            "level": "L2",
+            "origin": "history",
+            "line": 8415,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-10-001": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8620,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-10-002": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8621,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-10-003": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8622,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-10-004": {
+            "level": "L2",
+            "origin": "history",
+            "line": 8623,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-10-005": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8624,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-10-007": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8626,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-10-008": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8627,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-10-010": {
+            "level": "L2",
+            "origin": "history",
+            "line": 8629,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-10-011": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8690,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-10-012": {
+            "level": "L2",
+            "origin": "history",
+            "line": 8691,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-10-013": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8692,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-10-014": {
+            "level": "L2",
+            "origin": "history",
+            "line": 8693,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-10-015": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8694,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-10-016": {
+            "level": "L2",
+            "origin": "history",
+            "line": 8695,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-10-017": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8696,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-10-018": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8697,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-10-019": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8698,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-10-020": {
+            "level": "L2",
+            "origin": "history",
+            "line": 8699,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-10-021": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8700,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-10-022": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8701,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-10-023": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8762,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-10-024": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8763,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-10-025": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8764,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-10-026": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8765,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-10-027": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8766,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-10-028": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8767,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-10-029": {
+            "level": "L2",
+            "origin": "history",
+            "line": 8768,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-10-030": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8769,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-10-031": {
+            "level": "L2",
+            "origin": "history",
+            "line": 8770,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-10-032": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8771,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-10-033": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8772,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-10-034": {
+            "level": "L2",
+            "origin": "history",
+            "line": 8773,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-001": {
+            "level": "L3",
+            "origin": "history-reviewed-example",
+            "line": 8971,
+            "answerIndex": 0,
+            "match": "source prompt/options and arithmetic checked",
+            "explanation": "同步轉速 Ns＝120×60/4＝1800 rpm。轉差率 s＝(1800−1710)/1800＝0.05，轉子頻率 fr＝sf＝0.05×60＝3 Hz。",
+            "knowledgeId": "motor-slip"
+        },
+        "00700-11-002": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8972,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-003": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8973,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-005": {
+            "level": "L2",
+            "origin": "history-reviewed-example",
+            "line": 8975,
+            "answerIndex": 3,
+            "match": "source prompt/options and arithmetic checked",
+            "explanation": "依本題條件，幹線導線安培容量＝最大電動機滿載電流×1.25＋其餘電動機滿載電流總和。不能和幹線過電流保護器選擇規則混用。",
+            "knowledgeId": "motor-feeder"
+        },
+        "00700-11-006": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8976,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-007": {
+            "level": "L3",
+            "origin": "history-reviewed-example",
+            "answerIndex": 2,
+            "explanation": "依題目選項及正常感應馬達運轉，6 極的同步轉速是 1200 rpm，最接近且高於 1140 rpm。轉差率＝(1200−1140)/1200＝0.05。",
+            "knowledgeId": "motor-slip",
+            "match": "source prompt/options and arithmetic checked"
+        },
+        "00700-11-008": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8978,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-009": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8979,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-010": {
+            "level": "L1",
+            "origin": "history",
+            "line": 8980,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-011": {
+            "level": "L2",
+            "origin": "history",
+            "line": 9060,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-012": {
+            "level": "L2",
+            "origin": "history",
+            "line": 9061,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-013": {
+            "level": "L2",
+            "origin": "history",
+            "line": 9062,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-014": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9063,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-015": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9064,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-016": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9065,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-017": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9066,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-018": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9067,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-019": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9068,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-020": {
+            "level": "L2",
+            "origin": "history",
+            "line": 9069,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-021": {
+            "level": "L2",
+            "origin": "history",
+            "line": 9137,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-022": {
+            "level": "L3",
+            "origin": "history",
+            "line": 9138,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-023": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9139,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-024": {
+            "level": "L2",
+            "origin": "history",
+            "line": 9140,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-025": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9141,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-026": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9142,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-027": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9143,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-029": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9145,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-030": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9146,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-031": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9275,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-032": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9276,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-033": {
+            "level": "L2",
+            "origin": "history",
+            "line": 9277,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-034": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9278,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-035": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9450,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-036": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9451,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-037": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9452,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-038": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9453,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-039": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9454,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-040": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9455,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-041": {
+            "level": "L2",
+            "origin": "history",
+            "line": 9456,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-042": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9457,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-043": {
+            "level": "L2",
+            "origin": "history-reviewed-example",
+            "line": 9458,
+            "answerIndex": 1,
+            "match": "source prompt/options and arithmetic checked",
+            "explanation": "四極 60 Hz 的同步轉速＝1800 rpm。轉差率＝(1800−1773)/1800×100%＝1.5%。",
+            "knowledgeId": "motor-slip"
+        },
+        "00700-11-044": {
+            "level": "L2",
+            "origin": "history",
+            "line": 9459,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-045": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9539,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-046": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9540,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-047": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9541,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-048": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9542,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-049": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9543,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-050": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9544,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-051": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9545,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-052": {
+            "level": "L3",
+            "origin": "history",
+            "line": 9546,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-053": {
+            "level": "L2",
+            "origin": "history",
+            "line": 9547,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-054": {
+            "level": "L2",
+            "origin": "history",
+            "line": 9548,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-055": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9665,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-056": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9666,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-057": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9667,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-058": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9668,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-059": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9669,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-060": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9670,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-061": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9671,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-062": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9672,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-063": {
+            "level": "L2",
+            "origin": "history",
+            "line": 9673,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-064": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9674,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-065": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9675,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-066": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9676,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-11-067": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9677,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-12-001": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9888,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-12-002": {
+            "level": "L2",
+            "origin": "history",
+            "line": 9889,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-12-003": {
+            "level": "L2",
+            "origin": "history",
+            "line": 9890,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-12-004": {
+            "level": "L2",
+            "origin": "history",
+            "line": 9891,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-12-005": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9892,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-12-006": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9893,
+            "answerIndex": 1,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-12-007": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9894,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-12-008": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9895,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-12-009": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9896,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-12-010": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9897,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-12-011": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9898,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-12-012": {
+            "level": "L2",
+            "origin": "history",
+            "line": 9991,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-12-013": {
+            "level": "L2",
+            "origin": "history",
+            "line": 9992,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-12-014": {
+            "level": "L2",
+            "origin": "history",
+            "line": 9993,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-12-015": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9994,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-12-016": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9995,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-12-017": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9996,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-12-018": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9997,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-12-019": {
+            "level": "L3",
+            "origin": "history",
+            "line": 9998,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-12-020": {
+            "level": "L1",
+            "origin": "history",
+            "line": 9999,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-12-021": {
+            "level": "L2",
+            "origin": "history",
+            "line": 10000,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-12-022": {
+            "level": "L1",
+            "origin": "history",
+            "line": 10001,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-13-001": {
+            "level": "L1",
+            "origin": "history",
+            "line": 10331,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-13-002": {
+            "level": "L1",
+            "origin": "history",
+            "line": 10332,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-13-003": {
+            "level": "L1",
+            "origin": "history",
+            "line": 10333,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-13-004": {
+            "level": "L2",
+            "origin": "history",
+            "line": 10334,
+            "answerIndex": 0,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-13-005": {
+            "level": "L2",
+            "origin": "history",
+            "line": 10335,
+            "answerIndex": 1,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-13-006": {
+            "level": "L1",
+            "origin": "history",
+            "line": 10336,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-13-007": {
+            "level": "L1",
+            "origin": "history",
+            "line": 10337,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-13-008": {
+            "level": "L2",
+            "origin": "history",
+            "line": 10338,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-13-009": {
+            "level": "L1",
+            "origin": "history",
+            "line": 10339,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-14-001": {
+            "level": "L1",
+            "origin": "history",
+            "line": 10576,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-14-002": {
+            "level": "L1",
+            "origin": "history",
+            "line": 10577,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-14-003": {
+            "level": "L1",
+            "origin": "history",
+            "line": 10578,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-14-004": {
+            "level": "L1",
+            "origin": "history",
+            "line": 10579,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-14-005": {
+            "level": "L1",
+            "origin": "history",
+            "line": 10580,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-14-006": {
+            "level": "L1",
+            "origin": "history",
+            "line": 10581,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-14-007": {
+            "level": "L1",
+            "origin": "history",
+            "line": 10582,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-14-008": {
+            "level": "L2",
+            "origin": "history",
+            "line": 10583,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-14-009": {
+            "level": "L2",
+            "origin": "history",
+            "line": 10584,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-14-010": {
+            "level": "L2",
+            "origin": "history",
+            "line": 10585,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-14-011": {
+            "level": "L1",
+            "origin": "history",
+            "line": 10586,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-14-012": {
+            "level": "L1",
+            "origin": "history",
+            "line": 10587,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-14-013": {
+            "level": "L1",
+            "origin": "history",
+            "line": 10588,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-14-014": {
+            "level": "L2",
+            "origin": "history",
+            "line": 10662,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-14-015": {
+            "level": "L2",
+            "origin": "history",
+            "line": 10663,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-14-016": {
+            "level": "L3",
+            "origin": "history",
+            "line": 10664,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-14-017": {
+            "level": "L1",
+            "origin": "history",
+            "line": 10665,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-14-018": {
+            "level": "L1",
+            "origin": "history",
+            "line": 10666,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-14-019": {
+            "level": "L1",
+            "origin": "history",
+            "line": 10667,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-14-020": {
+            "level": "L1",
+            "origin": "history",
+            "line": 10668,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-14-021": {
+            "level": "L2",
+            "origin": "history",
+            "line": 10669,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-14-022": {
+            "level": "L2",
+            "origin": "history",
+            "line": 10670,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-14-023": {
+            "level": "L1",
+            "origin": "history",
+            "line": 10671,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-14-024": {
+            "level": "L1",
+            "origin": "history",
+            "line": 10672,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-14-025": {
+            "level": "L1",
+            "origin": "history",
+            "line": 10673,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-14-026": {
+            "level": "L1",
+            "origin": "history",
+            "line": 10674,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-15-001": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11024,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-15-002": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11025,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-15-003": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11026,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-15-004": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11027,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-15-006": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11029,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-15-007": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11030,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-15-008": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11031,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-15-009": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11032,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-15-010": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11033,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-15-011": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11034,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-15-012": {
+            "level": "L2",
+            "origin": "history",
+            "line": 11035,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-15-013": {
+            "level": "L2",
+            "origin": "history",
+            "line": 11036,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-15-014": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11037,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-15-015": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11038,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-15-016": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11039,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-15-017": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11083,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-15-018": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11084,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-15-019": {
+            "level": "L2",
+            "origin": "history",
+            "line": 11085,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-15-020": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11086,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-15-021": {
+            "level": "L2",
+            "origin": "history",
+            "line": 11087,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-15-022": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11088,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-15-023": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11089,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-15-024": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11090,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-15-025": {
+            "level": "L2",
+            "origin": "history",
+            "line": 11091,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-15-026": {
+            "level": "L2",
+            "origin": "history",
+            "line": 11092,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-15-027": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11093,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-15-028": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11094,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-15-029": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11095,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-15-030": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11096,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-15-031": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11130,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-15-032": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11131,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-15-033": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11132,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-15-034": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11133,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-15-035": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11134,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-15-036": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11135,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-15-037": {
+            "level": "L2",
+            "origin": "history",
+            "line": 11136,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-15-039": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11138,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-15-040": {
+            "level": "L2",
+            "origin": "history",
+            "line": 11139,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-15-041": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11140,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-16-001": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11343,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-16-002": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11344,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-16-003": {
+            "level": "L2",
+            "origin": "history",
+            "line": 11345,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-16-004": {
+            "level": "L2",
+            "origin": "history",
+            "line": 11346,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-16-005": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11347,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-16-006": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11348,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-16-007": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11349,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-16-008": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11350,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-16-009": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11351,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-16-010": {
+            "level": "L2",
+            "origin": "history",
+            "line": 11352,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-16-012": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11354,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-16-013": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11355,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-16-014": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11356,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-17-001": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11645,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-17-002": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11646,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-17-003": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11647,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-17-004": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11648,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-17-006": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11650,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-17-007": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11651,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-17-008": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11652,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-17-009": {
+            "level": "L2",
+            "origin": "history",
+            "line": 11653,
+            "answerIndex": 3,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-17-010": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11654,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-17-011": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11655,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-17-012": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11656,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-17-013": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11657,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-17-014": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11658,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-17-015": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11693,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-17-016": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11694,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-17-017": {
+            "level": "L2",
+            "origin": "history",
+            "line": 11695,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-17-018": {
+            "level": "L3",
+            "origin": "history",
+            "line": 11696,
+            "answerIndex": 1,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-17-019": {
+            "level": "L3",
+            "origin": "history",
+            "line": 11697,
+            "answerIndex": 2,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-17-020": {
+            "level": "L3",
+            "origin": "history",
+            "line": 11698,
+            "answerIndex": 1,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-17-021": {
+            "level": "L2",
+            "origin": "history",
+            "line": 11699,
+            "answerIndex": 1,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-17-022": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11700,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-17-023": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11701,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-17-024": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11867,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-17-025": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11868,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-17-026": {
+            "level": "L2",
+            "origin": "history",
+            "line": 11869,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-17-027": {
+            "level": "L2",
+            "origin": "history",
+            "line": 11870,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-17-028": {
+            "level": "L2",
+            "origin": "history",
+            "line": 11871,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-17-029": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11872,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-17-030": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11873,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-17-031": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11874,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-17-032": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11875,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-17-033": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11876,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-17-034": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11877,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-17-035": {
+            "level": "L1",
+            "origin": "history",
+            "line": 11878,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-18-001": {
+            "level": "L1",
+            "origin": "history",
+            "line": 12053,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-18-002": {
+            "level": "L1",
+            "origin": "history",
+            "line": 12054,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-18-003": {
+            "level": "L1",
+            "origin": "history",
+            "line": 12055,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-18-005": {
+            "level": "L2",
+            "origin": "history",
+            "line": 12057,
+            "answerIndex": 0,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-18-007": {
+            "level": "L1",
+            "origin": "history",
+            "line": 12059,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-18-008": {
+            "level": "L2",
+            "origin": "history",
+            "line": 12060,
+            "answerIndex": 0,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-18-009": {
+            "level": "L2",
+            "origin": "history",
+            "line": 12061,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-18-010": {
+            "level": "L1",
+            "origin": "history",
+            "line": 12062,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-18-011": {
+            "level": "L2",
+            "origin": "history",
+            "line": 12120,
+            "answerIndex": 0,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-18-012": {
+            "level": "L2",
+            "origin": "history",
+            "line": 12121,
+            "answerIndex": 1,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-18-013": {
+            "level": "L1",
+            "origin": "history",
+            "line": 12122,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-18-014": {
+            "level": "L2",
+            "origin": "history",
+            "line": 12123,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-18-015": {
+            "level": "L3",
+            "origin": "history",
+            "line": 12124,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-18-016": {
+            "level": "L1",
+            "origin": "history",
+            "line": 12125,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-18-017": {
+            "level": "L2",
+            "origin": "history",
+            "line": 12126,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-18-019": {
+            "level": "L2",
+            "origin": "history",
+            "line": 12128,
+            "answerIndex": 3,
+            "match": "answer-index; figure review pending"
+        },
+        "00700-18-020": {
+            "level": "L1",
+            "origin": "history",
+            "line": 12129,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-18-022": {
+            "level": "L2",
+            "origin": "history",
+            "line": 12284,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-18-023": {
+            "level": "L1",
+            "origin": "history",
+            "line": 12285,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-18-024": {
+            "level": "L1",
+            "origin": "history",
+            "line": 12286,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-18-026": {
+            "level": "L1",
+            "origin": "history",
+            "line": 12288,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-18-027": {
+            "level": "L2",
+            "origin": "history",
+            "line": 12289,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-19-001": {
+            "level": "L1",
+            "origin": "history",
+            "line": 12464,
+            "answerIndex": 3,
+            "match": "answer-index-and-text"
+        },
+        "00700-19-002": {
+            "level": "L1",
+            "origin": "history",
+            "line": 12465,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-19-003": {
+            "level": "L1",
+            "origin": "history",
+            "line": 12466,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-19-005": {
+            "level": "L1",
+            "origin": "history",
+            "line": 12468,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-19-006": {
+            "level": "L1",
+            "origin": "history",
+            "line": 12469,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-19-007": {
+            "level": "L1",
+            "origin": "history",
+            "line": 12470,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-19-008": {
+            "level": "L1",
+            "origin": "history",
+            "line": 12471,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-19-013": {
+            "level": "L1",
+            "origin": "history",
+            "line": 12516,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-19-014": {
+            "level": "L1",
+            "origin": "history",
+            "line": 12517,
+            "answerIndex": 1,
+            "match": "answer-index-and-text"
+        },
+        "00700-19-015": {
+            "level": "L2",
+            "origin": "history",
+            "line": 12518,
+            "answerIndex": 0,
+            "match": "answer-index-and-text"
+        },
+        "00700-19-016": {
+            "level": "L1",
+            "origin": "history",
+            "line": 12519,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-19-018": {
+            "level": "L1",
+            "origin": "history",
+            "line": 12521,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        },
+        "00700-19-020": {
+            "level": "L2",
+            "origin": "history",
+            "line": 12523,
+            "answerIndex": 2,
+            "match": "answer-index-and-text"
+        }
+    }
+}

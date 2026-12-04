@@ -164,6 +164,7 @@ export function createQuizCoreActions(
     | 'startSession'
     | 'toggleTopic'
     | 'selectAllTopics'
+    | 'setLearningFilter'
     | 'setMode'
     | 'setIncludeMastered'
     | 'restartQueue'
@@ -392,7 +393,7 @@ export function createQuizCoreActions(
         startSession: (subjectId) =>
             set((state) =>
                 getCurrentProfile(state).subjects.some((s) => s.id === subjectId)
-                    ? updateSession(state, {subjectId, selectedTopicIds: []})
+                    ? updateSession(state, {subjectId, selectedTopicIds: [], learningFilter: 'all'})
                     : state
             ),
 
@@ -413,6 +414,8 @@ export function createQuizCoreActions(
 
         selectAllTopics: () =>
             set((state) => (getCurrentSubject(state) ? updateSession(state, {selectedTopicIds: []}) : state)),
+
+        setLearningFilter: (learningFilter) => set((state) => updateSession(state, {learningFilter})),
 
         setMode: (mode) => set((state) => updateSession(state, {mode})),
 

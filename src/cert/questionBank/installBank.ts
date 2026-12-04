@@ -8,6 +8,8 @@ const BASE = `${import.meta.env.BASE_URL}banks/indoor-wiring-c/`;
 export type BankProgress = (done: number, total: number) => void;
 
 type Template = {format: string; subjects: Subject[]; commit: string};
+type LearningEntry = {level: 'L1' | 'L2' | 'L3'; answerIndex: number; explanation?: string};
+type LearningData = {revision: string; questions: Record<string, LearningEntry>};
 
 function imagePaths(q: Question): string[] {
     const choices = q.type === 'multiple_choice' || q.type === 'multiple_answer' ? q.choiceImages ?? [] : [];
@@ -49,6 +51,17 @@ export async function prepareIndoorWiringBank(onProgress: BankProgress): Promise
     const questions = template.subjects.flatMap((subject) => subject.topics.flatMap((topic) => topic.questions));
     if (questions.length !== 1015 || new Set(questions.map((question) => question.id)).size !== 1015) {
         throw new Error('題庫數量或題號不一致');
+    }
+    const learningResponse = await fetch(BASE + 'learning.json');
+    if (!learningResponse.ok) throw new Error('學習材料下載失敗');
+    const learning = (await learningResponse.json()) as LearningData;
+    if (learning.revision !== '007003A13') throw new Error('學習材料版次錯誤');
+    for (const question of questions) {
+        const entry = learning.questions[question.id];
+        if (entry && question.type === 'multiple_choice' && question.answerIndex === entry.answerIndex) {
+            question.learningLevel = entry.level;
+            if (entry.explanation) question.explanation = entry.explanation;
+        }
     }
     const paths = [...new Set(questions.flatMap(imagePaths))];
     const media = new Map<string, string>();

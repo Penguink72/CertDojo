@@ -28,6 +28,7 @@ export const LeftSidebar: React.FC = () => {
         toggleTopic,
         selectAllTopics,
         setIncludeMastered,
+        setLearningFilter,
         deleteSubject,
         settings,
         resetSubjectProgress,
@@ -329,6 +330,29 @@ export const LeftSidebar: React.FC = () => {
                         })}
                     </div>
 
+                    {currentSubject.topics.some((topic) => topic.questions.some((q) => q.learningLevel)) && (
+                        <div className="space-y-2 pt-3">
+                            <label htmlFor="learning-filter" className="text-sm font-medium">解題分級（跨章節）</label>
+                            <select
+                                id="learning-filter"
+                                className="w-full rounded border p-2 bg-white dark:bg-slate-800"
+                                value={session.learningFilter ?? 'all'}
+                                onChange={(event) => {
+                                    const value = event.target.value;
+                                    if (value === 'L1' || value === 'L2' || value === 'L3' || value === 'unclassified' || value === 'all') {
+                                        setLearningFilter(value);
+                                    }
+                                }}
+                            >
+                                <option value="all">全部</option>
+                                <option value="L1">L1 直接辨識</option>
+                                <option value="L2">L2 一步換算</option>
+                                <option value="L3">L3 多步推導</option>
+                                <option value="unclassified">未分級</option>
+                            </select>
+                            <p className="text-xs">優先順序：03／11／08 → 04／15／13 → 其餘工作項目。</p>
+                        </div>
+                    )}
                     <div className="pt-4 border-t border-slate-100 dark:border-slate-700">
                         <label className="flex items-center gap-3 cursor-pointer group">
                             <ToggleSwitch checked={session.includeMastered} onChange={setIncludeMastered} />

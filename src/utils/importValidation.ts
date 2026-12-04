@@ -8,7 +8,8 @@ import type {
     Profile,
     ProgressMap,
     SessionState,
-    StudyMode
+    StudyMode,
+    LearningFilter
 } from '../types';
 import {v4 as uuidv4} from 'uuid';
 import {hasDuplicateStrings, hasEnoughWordBankEntries} from './validationHelpers';
@@ -155,13 +156,29 @@ function sanitizeSessionState(session: unknown, subjects: Subject[]): SessionSta
     const input = isRecord(session) ? session : {};
     const subject = subjects.find((s) => s.id === input.subjectId);
     const topicIds = new Set(subject?.topics.map((t) => t.id) ?? []);
-    const questionIds = new Set(subject?.topics.flatMap((t) => t.questions.map((q) => q.id)) ?? []);
+    const learningFilter: LearningFilter =
+        input.learningFilter === 'L1' ||
+        input.learningFilter === 'L2' ||
+        input.learningFilter === 'L3' ||
+        input.learningFilter === 'unclassified'
+            ? input.learningFilter
+            : 'all';
+    const questionIds = new Set(
+        subject?.topics
+            .filter((t) => !Array.isArray(input.selectedTopicIds) || !input.selectedTopicIds.length ||
+                input.selectedTopicIds.includes(t.id))
+            .flatMap((t) => t.questions)
+            .filter((q) => learningFilter === 'all' ||
+                (learningFilter === 'unclassified' ? !q.learningLevel : q.learningLevel === learningFilter))
+            .map((q) => q.id) ?? []
+    );
     const knownIds = (value: unknown, known: Set<string>) =>
         Array.isArray(value) ? value.filter((id): id is string => typeof id === 'string' && known.has(id)) : [];
 
     return {
         subjectId: subject?.id ?? null,
         selectedTopicIds: knownIds(input.selectedTopicIds, topicIds),
+        ...(learningFilter !== 'all' ? {learningFilter} : {}),
         mode: isStudyMode(input.mode) ? input.mode : 'topic_order',
         includeMastered: typeof input.includeMastered === 'boolean' ? input.includeMastered : false,
         queue: knownIds(input.queue, questionIds),
@@ -248,6 +265,10 @@ function validateQuestion(input: unknown, index: number, topicName: string, topi
     const invalid = (problem: string) => new Error(`Invalid ${type} ${position}: ${problem}`);
     const explanation = optionalTrimmedString(input.explanation);
     const media = optionalTrimmedString(input.media);
+    const learningLevel = input.learningLevel;
+    if (learningLevel !== undefined && learningLevel !== 'L1' && learningLevel !== 'L2' && learningLevel !== 'L3') {
+        throw invalid('invalid learningLevel');
+    }
     const promptImages = input.promptImages;
     if (promptImages !== undefined && !validPromptImages(promptImages)) {
         throw invalid('invalid promptImages');
@@ -259,7 +280,8 @@ function validateQuestion(input: unknown, index: number, topicName: string, topi
         topicId,
         ...(explanation ? {explanation} : {}),
         ...(media ? {media} : {}),
-        ...(promptImages !== undefined ? {promptImages} : {})
+        ...(promptImages !== undefined ? {promptImages} : {}),
+        ...(learningLevel !== undefined ? {learningLevel} : {})
     };
 
     switch (type) {

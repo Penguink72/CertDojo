@@ -44,7 +44,7 @@ export function withFreshQueue(
     subjectProgress: SubjectProgress | undefined
 ): SessionState {
     const queue = generateQueue(
-        getActiveQuestions(subject, session.selectedTopicIds),
+        getActiveQuestions(subject, session.selectedTopicIds, session.learningFilter),
         flattenProgress(subjectProgress),
         session.mode,
         session.includeMastered
@@ -80,7 +80,7 @@ export function reconcileProfileStateForSubjects(
 
     const validTopicIds = new Set(activeSubject.topics.map((topic) => topic.id));
     const selectedTopicIds = profile.session.selectedTopicIds.filter((topicId) => validTopicIds.has(topicId));
-    const activeQuestions = getActiveQuestions(activeSubject, selectedTopicIds);
+    const activeQuestions = getActiveQuestions(activeSubject, selectedTopicIds, profile.session.learningFilter);
     const validQuestionIds = new Set(activeQuestions.map((question) => question.id));
 
     let currentQuestionId =
