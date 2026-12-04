@@ -1,3 +1,4 @@
+import {ReasoningSteps} from '../components/ReasoningSteps';
 import {useEffect, useState} from 'react';
 import {Link} from 'react-router-dom';
 import {useQuizStore} from '../store/useQuizStore';
@@ -142,6 +143,7 @@ export function ExamPage() {
                             </div>
                         ))}
                         {r.question.explanation && <RichText>{r.question.explanation}</RichText>}
+                        <ReasoningSteps question={r.question} />
                     </article>
                 ))}
                 <button className="btn-primary" onClick={() => {setExam(null); setReviewAll(false);}}>重新測驗</button>

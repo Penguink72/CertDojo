@@ -1,3 +1,4 @@
+import {ReasoningSteps} from './ReasoningSteps';
 import React, {useEffect, useRef, useState} from 'react';
 import {motion} from 'framer-motion';
 import confetti from 'canvas-confetti';
@@ -340,6 +341,7 @@ export const QuestionCard: React.FC<Props> = ({question, onFeedbackVisibilityCha
                                         <RichText>{result.explanation}</RichText>
                                     </div>
                                 )}
+                                <ReasoningSteps question={question} />
                                 {!result.correct && (
                                     <div className="mt-3 p-3 bg-white dark:bg-slate-900/50 rounded-lg border border-red-100 dark:border-red-900/30 text-sm">
                                         <span className="font-semibold text-red-800 dark:text-red-300 block mb-1">
