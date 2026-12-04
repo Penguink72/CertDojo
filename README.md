@@ -1,4 +1,7 @@
-# ReQuizle
+# CertDojo
+
+CertDojo 是 ReQuizle 的 AGPL-3.0 衍生專案。丙級題庫轉換與試用方式見 [CD-A0–A2](docs/CD-A0-A2.md)。
+
 
 [![CI](https://github.com/ReQuizle/requizle-web/actions/workflows/ci.yml/badge.svg)](https://github.com/ReQuizle/requizle-web/actions/workflows/ci.yml)
 
@@ -42,7 +45,7 @@ npm run dev
 
 The study view runs at `http://localhost:5173/` and the content editor at `http://localhost:5173/edit`.
 
-Production builds use the GitHub Pages path `/requizle-web/`. To deploy somewhere else, set `VITE_APP_BASE` before building, for example `/` for a domain root.
+Production builds use the GitHub Pages path `/CertDojo/`. To deploy somewhere else, set `VITE_APP_BASE` before building, for example `/` for a domain root.
 
 | Command | Purpose |
 | :--- | :--- |

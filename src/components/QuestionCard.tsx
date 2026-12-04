@@ -14,6 +14,7 @@ import {KeywordsInput} from './inputs/KeywordsInput';
 import {MatchingInput} from './inputs/MatchingInput';
 import {WordBankInput} from './inputs/WordBankInput';
 import {RichText} from './RichText';
+import {EmbeddedQuestionImage} from './EmbeddedQuestionImage';
 
 const CONFETTI_COOLDOWN_MS = 700;
 let lastConfettiAt = 0;
@@ -114,6 +115,9 @@ function CorrectAnswer({question}: {question: Question}) {
                 <div className="flex mt-1">
                     <AnswerPill>
                         <RichText inline>{question.choices[question.answerIndex]}</RichText>
+                        {question.choiceImages?.[question.answerIndex] && (
+                            <EmbeddedQuestionImage src={question.choiceImages[question.answerIndex]} alt="正確選項圖片" />
+                        )}
                     </AnswerPill>
                 </div>
             );
@@ -123,6 +127,9 @@ function CorrectAnswer({question}: {question: Question}) {
                     {question.answerIndices.map((i) => (
                         <AnswerPill key={i}>
                             <RichText inline>{question.choices[i]}</RichText>
+                            {question.choiceImages?.[i] && (
+                                <EmbeddedQuestionImage src={question.choiceImages[i]} alt={`正確選項 ${i + 1}`} />
+                            )}
                         </AnswerPill>
                     ))}
                 </div>
@@ -254,6 +261,9 @@ export const QuestionCard: React.FC<Props> = ({question, onFeedbackVisibilityCha
                 </div>
 
                 {question.media && <QuestionMedia media={question.media} />}
+                {question.promptImages?.map((src, index) => (
+                    <EmbeddedQuestionImage key={index} src={src} alt={`題幹圖片 ${index + 1}`} />
+                ))}
 
                 <div
                     role="heading"

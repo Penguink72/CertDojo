@@ -51,13 +51,26 @@ export function QuestionTypeFields({draft, setDraft}: QuestionTypeFieldsProps) {
                     groupName={`mc-correct-${draft.id}`}
                     isCorrect={(i) => draft.answerIndex === i}
                     onToggleCorrect={(i) => setDraft({...draft, answerIndex: i})}
-                    onChoicesChange={(choices) => setDraft({...draft, choices})}
+                    onChoicesChange={(choices) =>
+                        setDraft({
+                            ...draft,
+                            choices,
+                            ...(draft.choiceImages
+                                ? {choiceImages: choices.map((_, i) => draft.choiceImages?.[i] ?? null)}
+                                : {})
+                        })
+                    }
                     onRemove={(i) => {
                         // Keep the same choice marked correct, or the first one if it was removed
                         let answerIndex = draft.answerIndex;
                         if (i < answerIndex) answerIndex -= 1;
                         else if (i === answerIndex) answerIndex = 0;
-                        setDraft({...draft, choices: removeAt(draft.choices, i), answerIndex});
+                        setDraft({
+                            ...draft,
+                            choices: removeAt(draft.choices, i),
+                            answerIndex,
+                            ...(draft.choiceImages ? {choiceImages: removeAt(draft.choiceImages, i)} : {})
+                        });
                     }}
                 />
             );
@@ -78,11 +91,20 @@ export function QuestionTypeFields({draft, setDraft}: QuestionTypeFieldsProps) {
                                 : [...draft.answerIndices, i].sort((a, b) => a - b)
                         })
                     }
-                    onChoicesChange={(choices) => setDraft({...draft, choices})}
+                    onChoicesChange={(choices) =>
+                        setDraft({
+                            ...draft,
+                            choices,
+                            ...(draft.choiceImages
+                                ? {choiceImages: choices.map((_, i) => draft.choiceImages?.[i] ?? null)}
+                                : {})
+                        })
+                    }
                     onRemove={(i) =>
                         setDraft({
                             ...draft,
                             choices: removeAt(draft.choices, i),
+                            ...(draft.choiceImages ? {choiceImages: removeAt(draft.choiceImages, i)} : {}),
                             // Later choices move up one place
                             answerIndices: draft.answerIndices
                                 .filter((index) => index !== i)

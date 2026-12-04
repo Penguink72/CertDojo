@@ -13,6 +13,7 @@ import type {
 import {v4 as uuidv4} from 'uuid';
 import {hasDuplicateStrings, hasEnoughWordBankEntries} from './validationHelpers';
 import {isRecord} from './typeGuards';
+import {validChoiceImages, validPromptImages} from './questionImages';
 
 interface MediaReference {
     path: string;
@@ -247,13 +248,18 @@ function validateQuestion(input: unknown, index: number, topicName: string, topi
     const invalid = (problem: string) => new Error(`Invalid ${type} ${position}: ${problem}`);
     const explanation = optionalTrimmedString(input.explanation);
     const media = optionalTrimmedString(input.media);
+    const promptImages = input.promptImages;
+    if (promptImages !== undefined && !validPromptImages(promptImages)) {
+        throw invalid('invalid promptImages');
+    }
     const base = {
         id: idOrNew(input.id, 'q'),
         type,
         prompt: prompt.trim(),
         topicId,
         ...(explanation ? {explanation} : {}),
-        ...(media ? {media} : {})
+        ...(media ? {media} : {}),
+        ...(promptImages !== undefined ? {promptImages} : {})
     };
 
     switch (type) {
@@ -265,13 +271,26 @@ function validateQuestion(input: unknown, index: number, topicName: string, topi
             if (!isCount(answerIndex) || answerIndex >= choices.length) {
                 throw invalid('missing or invalid "answerIndex"');
             }
-            return {...base, type, choices: trimAll(choices), answerIndex};
+            const choiceImages = input.choiceImages;
+            if (choiceImages !== undefined && !validChoiceImages(choiceImages, choices.length)) {
+                throw invalid('invalid choiceImages');
+            }
+            return {
+                ...base,
+                type,
+                choices: trimAll(choices),
+                answerIndex,
+                ...(choiceImages !== undefined ? {choiceImages} : {})
+            };
         }
 
         case 'multiple_answer': {
-            const {choices, answerIndices} = input;
+            const {choices, answerIndices, choiceImages} = input;
             if (!isChoiceList(choices)) {
                 throw invalid('missing or invalid "choices" (at least two, none blank)');
+            }
+            if (choiceImages !== undefined && !validChoiceImages(choiceImages, choices.length)) {
+                throw invalid('invalid choiceImages');
             }
             if (!Array.isArray(answerIndices) || answerIndices.length === 0) {
                 throw invalid('missing or invalid "answerIndices" array');
@@ -286,7 +305,8 @@ function validateQuestion(input: unknown, index: number, topicName: string, topi
                 ...base,
                 type,
                 choices: trimAll(choices),
-                answerIndices: [...(answerIndices as number[])].sort((a, b) => a - b)
+                answerIndices: [...(answerIndices as number[])].sort((a, b) => a - b),
+                ...(choiceImages !== undefined ? {choiceImages} : {})
             };
         }
 

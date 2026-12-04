@@ -62,6 +62,13 @@ export const ImportPanel: React.FC<ImportPanelProps> = ({
                     <ExternalLink size={14} />
                     View JSON format documentation
                 </a>
+                <a
+                    href={`${import.meta.env.BASE_URL}banks/indoor-wiring-c/pilot.json`}
+                    download="certdojo-indoor-wiring-c-pilot.json"
+                    className="block font-medium underline"
+                >
+                    下載丙級室內配線試用題（再選擇檔案匯入）
+                </a>
             </div>
 
             <div className="space-y-2">

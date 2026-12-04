@@ -11,7 +11,7 @@ function normalizeAppBase(value: string | undefined): string {
 
 /** Must match `manifest.scope` / `start_url` and end with `/` (Vite convention). */
 const APP_BASE = normalizeAppBase(
-    process.env.VITE_APP_BASE ?? (process.env.NODE_ENV === 'production' ? '/requizle-web/' : '/')
+    process.env.VITE_APP_BASE ?? (process.env.NODE_ENV === 'production' ? '/CertDojo/' : '/')
 );
 
 /** 308 redirect so `/subpath` and `/subpath?x=1` resolve like static hosts do for directory URLs. */
@@ -49,9 +49,9 @@ export default defineConfig({
             registerType: 'autoUpdate',
             includeAssets: ['icon.svg'],
             manifest: {
-                name: 'ReQuizle',
-                short_name: 'ReQuizle',
-                description: 'Study app for active recall with mastery tracking and in-session review',
+                name: 'CertDojo',
+                short_name: 'CertDojo',
+                description: '技術士證照學習與題庫練習',
                 theme_color: '#6366f1',
                 background_color: '#0f172a',
                 display: 'standalone',

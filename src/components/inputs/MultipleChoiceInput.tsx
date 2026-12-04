@@ -3,6 +3,7 @@ import type {MultipleChoiceQuestion} from '../../types';
 import {clsx} from 'clsx';
 import {motion} from 'framer-motion';
 import {RichText} from '../RichText';
+import {EmbeddedQuestionImage} from '../EmbeddedQuestionImage';
 import {choiceStateClass} from './choiceStyles';
 
 interface Props {
@@ -49,6 +50,12 @@ export const MultipleChoiceInput: React.FC<Props> = ({question, onAnswer, submit
                                 {String.fromCharCode(65 + index)}
                             </div>
                             <RichText inline>{choice}</RichText>
+                            {question.choiceImages?.[index] && (
+                                <EmbeddedQuestionImage
+                                    src={question.choiceImages[index]}
+                                    alt={`選項 ${index + 1}`}
+                                />
+                            )}
                         </div>
                     </motion.button>
                 );
