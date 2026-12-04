@@ -1,3 +1,4 @@
+import {indoorWiringStageTopics} from '../cert/studyFilters/stages';
 import React, {useState} from 'react';
 import {Link} from 'react-router-dom';
 import {useQuizStore} from '../store/useQuizStore';
@@ -27,6 +28,7 @@ export const LeftSidebar: React.FC = () => {
         startSession,
         toggleTopic,
         selectAllTopics,
+        selectStudyTopics,
         setIncludeMastered,
         setLearningFilter,
         deleteSubject,
@@ -332,14 +334,22 @@ export const LeftSidebar: React.FC = () => {
 
                     {currentSubject.topics.some((topic) => topic.questions.some((q) => q.learningLevel)) && (
                         <div className="space-y-2 pt-3">
-                            <label htmlFor="learning-filter" className="text-sm font-medium">解題分級（跨章節）</label>
+                            <label htmlFor="learning-filter" className="text-sm font-medium">
+                                解題分級（歷史候選，跨章節）
+                            </label>
                             <select
                                 id="learning-filter"
                                 className="w-full rounded border p-2 bg-white dark:bg-slate-800"
                                 value={session.learningFilter ?? 'all'}
                                 onChange={(event) => {
                                     const value = event.target.value;
-                                    if (value === 'L1' || value === 'L2' || value === 'L3' || value === 'unclassified' || value === 'all') {
+                                    if (
+                                        value === 'L1' ||
+                                        value === 'L2' ||
+                                        value === 'L3' ||
+                                        value === 'unclassified' ||
+                                        value === 'all'
+                                    ) {
                                         setLearningFilter(value);
                                     }
                                 }}
@@ -350,7 +360,29 @@ export const LeftSidebar: React.FC = () => {
                                 <option value="L3">L3 多步推導</option>
                                 <option value="unclassified">未分級</option>
                             </select>
-                            <p className="text-xs">優先順序：03／11／08 → 04／15／13 → 其餘工作項目。</p>
+                            {currentSubject.topics.some((topic) => topic.id.startsWith('00700-')) && (
+                                <div className="space-y-1">
+                                    <p className="text-xs font-medium">三階段練習（歷史建議，非官方權重）</p>
+                                    {([1, 2, 3] as const).map((stage) => {
+                                        const ids = indoorWiringStageTopics(currentSubject, stage);
+                                        return (
+                                            <button
+                                                key={stage}
+                                                type="button"
+                                                disabled={!ids.length}
+                                                className="block w-full rounded border px-2 py-1 text-left text-xs"
+                                                onClick={() => selectStudyTopics(ids)}
+                                            >
+                                                {stage === 1 ? '一、儀表／電動機／配電箱' :
+                                                    stage === 2 ? '二、導線／接地／變壓器' : '三、其餘專業工作項目'}
+                                            </button>
+                                        );
+                                    })}
+                                    <button type="button" className="text-xs underline" onClick={selectAllTopics}>
+                                        全部章節
+                                    </button>
+                                </div>
+                            )}
                         </div>
                     )}
                     <div className="pt-4 border-t border-slate-100 dark:border-slate-700">

@@ -1,6 +1,7 @@
 import {describe, expect, it} from 'vitest';
 import {getActiveQuestions} from './quizLogic';
 import {validateSubjects} from './importValidation';
+import {indoorWiringStageTopics} from '../cert/studyFilters/stages';
 
 describe('learning filters', () => {
     const subject = validateSubjects({
@@ -31,5 +32,19 @@ describe('learning filters', () => {
         expect(getActiveQuestions(subject, ['a'], 'L1').map((q) => q.id)).toEqual(['q1']);
         expect(getActiveQuestions(subject, [], 'unclassified').map((q) => q.id)).toEqual(['q4']);
         expect(getActiveQuestions(subject, []).length).toBe(4);
+    });
+});
+
+describe('indoor wiring stages', () => {
+    it('does not include unrelated common topics in any stage', () => {
+        const subject = {
+            id: 's',
+            name: 'S',
+            topics: ['00700-03', '00700-11', '00700-08', '00700-04', '00700-15', '00700-13', '00700-01', '90006-01']
+                .map((id) => ({id, name: id, questions: []}))
+        };
+        expect(indoorWiringStageTopics(subject, 1)).toEqual(['00700-03', '00700-11', '00700-08']);
+        expect(indoorWiringStageTopics(subject, 2)).toEqual(['00700-04', '00700-15', '00700-13']);
+        expect(indoorWiringStageTopics(subject, 3)).toEqual(['00700-01']);
     });
 });

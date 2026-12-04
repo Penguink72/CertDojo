@@ -49,6 +49,7 @@ export interface QuizState {
     startSession: (subjectId: string) => void;
     toggleTopic: (topicId: string) => void;
     selectAllTopics: () => void;
+    selectStudyTopics: (topicIds: string[]) => void;
     setLearningFilter: (filter: NonNullable<SessionState['learningFilter']>) => void;
     setMode: (mode: StudyMode) => void;
     setIncludeMastered: (include: boolean) => void;

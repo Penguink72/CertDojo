@@ -1,6 +1,6 @@
 # CertDojo
 
-CertDojo 是 ReQuizle 的 AGPL-3.0 衍生專案。丙級題庫轉換與試用方式見 [CD-A0–A2](docs/CD-A0-A2.md)。
+CertDojo 是 ReQuizle 的 AGPL-3.0 衍生專案。[CD-A0–A2](docs/CD-A0-A2.md)、[CD-A3 題庫](docs/CD-A3.md)、[CD-A4 學習材料](docs/CD-A4.md)。候選題庫：專業 618 題、116 年共同科目 400 題，69 道含圖。首次安裝需要網路；目前尚未完成獨立官方 PDF 全題核對。
 
 
 [![CI](https://github.com/ReQuizle/requizle-web/actions/workflows/ci.yml/badge.svg)](https://github.com/ReQuizle/requizle-web/actions/workflows/ci.yml)
