@@ -1,0 +1,186 @@
+{
+    "upstream": "JaredSong/levelup-tw",
+    "commit": "14cfc25ba23777b11d1ab8a9ea9ff55e85f58393",
+    "sourceRevision": "007003A13 + 900060A12/900070A11/900080A18/900090A14",
+    "manifestBlob": "b9c850d6bf5eec33a79bc601e6897303fbe7ab56",
+    "questionsBlob": "c8876a2db7cbe7bf2523823c9c60cae0f8b37d48",
+    "sources": [
+        {
+            "subjectCode": "00700",
+            "version": "A13",
+            "pdfFilename": "007003A13.pdf",
+            "localFilename": "007003A13.pdf",
+            "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/007003A13.pdf",
+            "sha256": "449710d2447de5cab907facaf20450d9310b479e4fc2641b5af5bd63f263712f"
+        },
+        {
+            "subjectCode": "90006",
+            "version": "A12",
+            "pdfFilename": "900060A12.pdf",
+            "localFilename": "900060A12.pdf",
+            "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/900060A12.pdf",
+            "sha256": "3f9701f10f52759eeea49975f77983daa8b8d40bf6c8ff6588fc4ac8d364cef2"
+        },
+        {
+            "subjectCode": "90007",
+            "version": "A11",
+            "pdfFilename": "900070A11.pdf",
+            "localFilename": "900070A11.pdf",
+            "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/900070A11.pdf",
+            "sha256": "dbb8f9b7bb2a56125e01d98a32361ccaab1253b8ca6977b7b40ff0df0a7da1df"
+        },
+        {
+            "subjectCode": "90008",
+            "version": "A18",
+            "pdfFilename": "900080A18.pdf",
+            "localFilename": "900080A18.pdf",
+            "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/900080A18.pdf",
+            "sha256": "c93ac428f2cfe02d8a35acd307393a9e075af37821396825d8dad721e787be43"
+        },
+        {
+            "subjectCode": "90009",
+            "version": "A14",
+            "pdfFilename": "900090A14.pdf",
+            "localFilename": "900090A14.pdf",
+            "officialUrl": "https://owinform.wdasec.gov.tw/owInform/DLowFile/900090A14.pdf",
+            "sha256": "464a5b6910912a32c5e470b5b77dca0888aff2aa3d0cb29575fa8e6c14d0c5f3"
+        }
+    ],
+    "questions": [
+        {
+            "id": "00700-01-001",
+            "subjectCode": "00700",
+            "subjectTitle": "室內配線─屋內線路裝修",
+            "sourceGroup": "occupation",
+            "section": "00700-01",
+            "sectionTitle": "電工符號之辨識與電氣工程圖之瞭解",
+            "number": 1,
+            "kind": "single",
+            "prompt": "中華民國國家標準 CNS 屋內配線設計圖符號，交流伏特計為下列何者？",
+            "options": [
+                "圖示選項 1",
+                "圖示選項 2",
+                "圖示選項 3",
+                "圖示選項 4"
+            ],
+            "answers": [
+                3
+            ],
+            "sourcePage": 2,
+            "hasFigure": true,
+            "examId": "indoor-wiring-c",
+            "sourceImage": "/question-images/007003-00700-01-001-1.png",
+            "sourceImages": [
+                "/question-images/007003-00700-01-001-1.png",
+                "/question-images/007003-00700-01-001-2.png",
+                "/question-images/007003-00700-01-001-3.png",
+                "/question-images/007003-00700-01-001-4.png"
+            ],
+            "sourcePageImage": "/question-pages/00700-page-2.jpg"
+        },
+        {
+            "id": "00700-02-008",
+            "subjectCode": "00700",
+            "subjectTitle": "室內配線─屋內線路裝修",
+            "sourceGroup": "occupation",
+            "section": "00700-02",
+            "sectionTitle": "工具使用",
+            "number": 8,
+            "kind": "single",
+            "prompt": "如下圖所示 25mm 測微計之指示為多少？",
+            "options": [
+                "9.15",
+                "8.69",
+                "8.54",
+                "7.64"
+            ],
+            "answers": [
+                2
+            ],
+            "sourcePage": 6,
+            "hasFigure": true,
+            "examId": "indoor-wiring-c",
+            "sourceImage": "/question-images/007003-00700-02-008.png",
+            "sourcePageImage": "/question-pages/00700-page-6.jpg"
+        },
+        {
+            "id": "00700-03-015",
+            "subjectCode": "00700",
+            "subjectTitle": "室內配線─屋內線路裝修",
+            "sourceGroup": "occupation",
+            "section": "00700-03",
+            "sectionTitle": "電工儀表裝置及使用",
+            "number": 15,
+            "kind": "single",
+            "prompt": "線電流為 10A 之平衡三相三線式負載系統，以鉤式電流表任鉤其中二線量測電流時，其值為多少 A？",
+            "options": [
+                "0",
+                "10",
+                "圖示選項 3",
+                "30"
+            ],
+            "answers": [
+                2
+            ],
+            "sourcePage": 9,
+            "hasFigure": true,
+            "examId": "indoor-wiring-c",
+            "sourceImage": "/question-images/007003-00700-03-015-1.png",
+            "sourceImages": [
+                "/question-images/007003-00700-03-015-1.png",
+                "/question-images/007003-00700-03-015-2.png",
+                "/question-images/007003-00700-03-015-3.png",
+                "/question-images/007003-00700-03-015-4.png"
+            ],
+            "sourcePageImage": "/question-pages/00700-page-9.jpg"
+        },
+        {
+            "id": "00700-03-036",
+            "subjectCode": "00700",
+            "subjectTitle": "室內配線─屋內線路裝修",
+            "sourceGroup": "occupation",
+            "section": "00700-03",
+            "sectionTitle": "電工儀表裝置及使用",
+            "number": 36,
+            "kind": "single",
+            "prompt": "直流電壓 100 伏加在 20Ω電阻之兩端，流過電阻的電流為多少 A？",
+            "options": [
+                "5",
+                "10",
+                "15",
+                "20"
+            ],
+            "answers": [
+                1
+            ],
+            "sourcePage": 10,
+            "hasFigure": false,
+            "examId": "indoor-wiring-c"
+        },
+        {
+            "id": "00700-18-008",
+            "subjectCode": "00700",
+            "subjectTitle": "室內配線─屋內線路裝修",
+            "sourceGroup": "occupation",
+            "section": "00700-18",
+            "sectionTitle": "檢查與故障排除",
+            "number": 8,
+            "kind": "single",
+            "prompt": "如下圖電路所示，電路中所能產生之動作為",
+            "options": [
+                "能 ON，不能 OFF",
+                "寸動控制",
+                "能 OFF，不能 ON",
+                "能 ON，能 OFF"
+            ],
+            "answers": [
+                1
+            ],
+            "sourcePage": 38,
+            "hasFigure": true,
+            "examId": "indoor-wiring-c",
+            "sourceImage": "/question-images/007003-00700-18-008.png",
+            "sourcePageImage": "/question-pages/00700-page-38.jpg"
+        }
+    ]
+}
