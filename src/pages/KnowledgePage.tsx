@@ -1,4 +1,5 @@
 import {useState} from 'react';
+import {KnowledgeFields} from '../components/KnowledgeFields';
 import {Link} from 'react-router-dom';
 import {useQuizStore} from '../store/useQuizStore';
 import {examples, validateKnowledge, validateLibrary, solveKnowledge, type Knowledge} from '../cert/reasoning/knowledge.mjs';
@@ -76,38 +77,42 @@ function Library({profileId}:{profileId:string}) {
     const [records,setRecords]=useState(()=>loadLibrary(storageKey));
     const [draft,setDraft]=useState(()=>JSON.stringify(records[0]??examples[0],null,2));
     const [selected,setSelected]=useState(records[0]?.id??'');
+    const [formSeed,setFormSeed]=useState(records[0]??examples[0]);
     const [notice,setNotice]=useState('');
     const current=records.find(r=>r.id===selected);
     const persist=(next:Knowledge[])=>{localStorage.setItem(storageKey,JSON.stringify(next));setRecords(next);};
-    function save() {
+    function save(raw: unknown) {
         try {
-            const item=validateKnowledge(JSON.parse(draft));
+            const item=validateKnowledge(raw);
             const next=validateLibrary([...records.filter(r=>r.id!==item.id),item]);
-            persist(next);setSelected(item.id);setNotice('已儲存自訂知識');
+            persist(next);setSelected(item.id);setFormSeed(item);setDraft(JSON.stringify(item,null,2));setNotice('已儲存自訂知識');
         } catch(error) {setNotice(error instanceof Error?error.message:'儲存失敗');}
     }
     function remove() {
         if(!current || !window.confirm('刪除這筆自訂知識？')) return;
-        try {const next=records.filter(r=>r.id!==current.id);persist(next);setSelected(next[0]?.id??'');setDraft(JSON.stringify(next[0]??examples[0],null,2));setNotice('已刪除');}
+        try {const next=records.filter(r=>r.id!==current.id);persist(next);setSelected(next[0]?.id??'');setDraft(JSON.stringify(next[0]??examples[0],null,2));setFormSeed(next[0]??examples[0]);setNotice('已刪除');}
         catch(error){setNotice(String(error));}
     }
     return <section className="space-y-3 border rounded p-4">
         <h2 className="font-bold">自訂知識庫</h2>
         <p className="text-sm">依使用者 profile 本機保存；自訂公式與官方答案隔離。使用 ASCII 變數及 + − * / ^ ( )（減號請輸入 -）。單位與適用條件由使用者確認，不做自動因次分析。</p>
-        <select className={control} value={selected} onChange={e=>{const r=records.find(v=>v.id===e.target.value);if(r){setSelected(r.id);setDraft(JSON.stringify(r,null,2));}}}>
+        <select className={control} value={selected} onChange={e=>{const r=records.find(v=>v.id===e.target.value);if(r){setSelected(r.id);setFormSeed(r);setDraft(JSON.stringify(r,null,2));}}}>
             <option value="">選擇知識</option>{records.map(r=><option key={r.id} value={r.id}>{r.name}</option>)}
         </select>
         <div className="flex flex-wrap gap-3">
-            {examples.map(r=><button className="underline" key={r.id} onClick={()=>setDraft(JSON.stringify({...r,id:r.id+'New'},null,2))}>新增{r.kind==='formula'?'公式':'概念'}範例</button>)}
+            {examples.map(r=><button className="underline" key={r.id} onClick={()=>{const next={...r,id:r.id+'New'};setFormSeed(next);setDraft(JSON.stringify(next,null,2));}}>新增{r.kind==='formula'?'公式':'概念'}範例</button>)}
             <button className="underline" onClick={remove}>刪除選取</button>
         </div>
+        <details open><summary>表單編輯（公式／概念）</summary><KnowledgeFields key={JSON.stringify(formSeed)} record={formSeed} onApply={save}/></details>
+        <details><summary>進階 JSON 編輯</summary>
         <label>知識名稱、物理量、單位、方向、條件、原題 ID（JSON）
             <textarea className={control+' font-mono text-xs'} rows={18} value={draft} onChange={e=>setDraft(e.target.value)}/>
         </label>
-        <button className="btn-primary" onClick={save}>驗證並儲存</button>
+        <button className="btn-primary" onClick={()=>{try{save(JSON.parse(draft));}catch(error){setNotice(String(error));}}}>驗證並儲存 JSON</button>
+        </details>
         <details><summary>匯入／匯出整份自訂知識庫</summary>
             <button className="underline" onClick={()=>{setDraft(JSON.stringify(records,null,2));setNotice('可複製 JSON 備份');}}>匯出至文字欄</button>
-            <button className="underline ml-4" onClick={()=>{try{const next=validateLibrary(JSON.parse(draft));if(window.confirm('取代本 profile 自訂知識庫？')){persist(next);setSelected(next[0]?.id??'');setNotice('已匯入');}}catch(error){setNotice(String(error));}}}>從文字欄匯入</button>
+            <button className="underline ml-4" onClick={()=>{try{const next=validateLibrary(JSON.parse(draft));if(window.confirm('取代本 profile 自訂知識庫？')){persist(next);setSelected(next[0]?.id??'');setFormSeed(next[0]??examples[0]);setNotice('已匯入');}}catch(error){setNotice(String(error));}}}>從文字欄匯入</button>
         </details>
         {notice&&<p role="status">{notice}</p>}
         {current&&<div className="border-t pt-3"><p>原題索引：{current.questionIds.join('、')||'未連結'}</p><CustomLab key={JSON.stringify(current)} record={current}/></div>}

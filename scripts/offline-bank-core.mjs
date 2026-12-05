@@ -2,7 +2,7 @@ export const PIN = '14cfc25ba23777b11d1ab8a9ea9ff55e85f58393';
 
 export function imagePaths(bank) {
     return [...new Set(bank.subjects.flatMap(s=>s.topics.flatMap(t=>t.questions.flatMap(q=>
-        [...(q.promptImages??[]),...(q.choiceImages??[])].filter(p=>p!==null))))].sort();
+        [...(q.promptImages??[]),...(q.choiceImages??[])].filter(p=>p!==null)))))].sort();
 }
 export function validateAssetManifest(bank, manifest) {
     const paths=imagePaths(bank);

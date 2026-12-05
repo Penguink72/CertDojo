@@ -61,7 +61,7 @@ export function compileExpression(expression, variables) {
             const op = take(), left = a, right = unary();
             a = (v) => {
                 const b = right(v);
-                if (op === '/' && b === 0) throw Error('除數為零');
+                if (op === '/' && b === 0) throw new RangeError('除數為零');
                 return op === '*' ? left(v) * b : left(v) / b;
             };
         }
@@ -140,7 +140,14 @@ export function solveKnowledge(raw, known, target, confirmed) {
         changed=false;
         for(const r of rules) {
             if(!r.inputs.every(k=>Object.hasOwn(values,k))) continue;
-            const n=r.evaluate(values);
+            let n;
+            try {
+                n=r.evaluate(values);
+            } catch (error) {
+                // A reverse direction can be undefined even when a forward proof is valid.
+                if (error instanceof RangeError && error.message === '除數為零') continue;
+                throw error;
+            }
             if(!valid(r.output,n)) throw Error('推導超出數值域：'+r.output);
             if(Object.hasOwn(values,r.output)) {
                 if(Math.abs(values[r.output]-n)>1e-9*Math.max(1,Math.abs(n),Math.abs(values[r.output]))) throw Error('公式或已知量矛盾：'+r.output);
