@@ -1,4 +1,7 @@
-# ReQuizle
+# CertDojo
+
+CertDojo 是 ReQuizle 的 AGPL-3.0 衍生專案。[CD-A0–A2](docs/CD-A0-A2.md)、[CD-A3 題庫](docs/CD-A3.md)、[CD-A4 學習材料](docs/CD-A4.md)。候選題庫：專業 618 題、116 年共同科目 400 題，69 道含圖。首次安裝需要網路；目前尚未完成獨立官方 PDF 全題核對。
+
 
 [![CI](https://github.com/ReQuizle/requizle-web/actions/workflows/ci.yml/badge.svg)](https://github.com/ReQuizle/requizle-web/actions/workflows/ci.yml)
 
@@ -42,7 +45,7 @@ npm run dev
 
 The study view runs at `http://localhost:5173/` and the content editor at `http://localhost:5173/edit`.
 
-Production builds use the GitHub Pages path `/requizle-web/`. To deploy somewhere else, set `VITE_APP_BASE` before building, for example `/` for a domain root.
+Production builds use the GitHub Pages path `/CertDojo/`. To deploy somewhere else, set `VITE_APP_BASE` before building, for example `/` for a domain root.
 
 | Command | Purpose |
 | :--- | :--- |
@@ -85,3 +88,10 @@ src/
 ## License
 
 This project is licensed under the [GNU Affero General Public License v3.0](LICENSE).
+
+
+### CertDojo A5/B0
+
+- [模擬考試](docs/CD-A5.md)：正式配額與自訂測驗。
+- [規則解題核心](docs/CD-B0.md)：53 條方向規則，15 道 A13 題目契約。
+- `npm run test:exam`、`npm run test:reasoning` 不需要 npm 第三方依賴。

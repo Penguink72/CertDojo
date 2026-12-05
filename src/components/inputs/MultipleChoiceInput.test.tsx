@@ -48,6 +48,21 @@ describe('MultipleChoiceInput', () => {
         expect(mockOnAnswer).toHaveBeenCalledWith(0);
     });
 
+    it('keeps image options attached to their original answer index', () => {
+        const png = 'data:image/png;base64,iVBORw0KGgo=';
+        render(
+            <MultipleChoiceInput
+                question={createQuestion({choiceImages: [null, png, null, null], answerIndex: 1})}
+                onAnswer={mockOnAnswer}
+            />
+        );
+
+        const image = screen.getByRole('img', {name: '選項 2'});
+        expect(image).toHaveAttribute('src', png);
+        fireEvent.click(image);
+        expect(mockOnAnswer).toHaveBeenCalledWith(1);
+    });
+
     it('should not call onAnswer after answer is submitted', () => {
         render(<MultipleChoiceInput question={createQuestion()} onAnswer={mockOnAnswer} submittedAnswer={0} />);
 

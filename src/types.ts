@@ -1,3 +1,6 @@
+export type LearningLevel = 'L1' | 'L2' | 'L3';
+export type LearningFilter = LearningLevel | 'all' | 'unclassified';
+
 export type QuestionType = 'multiple_choice' | 'keywords' | 'true_false' | 'matching' | 'word_bank' | 'multiple_answer';
 
 interface BaseQuestion {
@@ -8,9 +11,14 @@ interface BaseQuestion {
     explanation?: string;
     /** An image or video: a URL, a path, or an `idb:` reference to a stored file */
     media?: string;
+    /** Self-contained raster images in original question order. */
+    promptImages?: string[];
+    learningLevel?: LearningLevel;
 }
 
 export interface MultipleChoiceQuestion extends BaseQuestion {
+    /** Raster image for each choice, or null for text-only choices. */
+    choiceImages?: (string | null)[];
     type: 'multiple_choice';
     choices: string[];
     answerIndex: number;
@@ -46,6 +54,8 @@ export interface WordBankQuestion extends BaseQuestion {
 }
 
 export interface MultipleAnswerQuestion extends BaseQuestion {
+    /** Raster image for each choice, or null for text-only choices. */
+    choiceImages?: (string | null)[];
     type: 'multiple_answer';
     choices: string[];
     /** Indices of all the correct choices */
@@ -87,6 +97,7 @@ export type StudyMode = 'random' | 'topic_order';
 export interface SessionState {
     subjectId: string | null;
     selectedTopicIds: string[];
+    learningFilter?: LearningFilter;
     mode: StudyMode;
     includeMastered: boolean;
     /** Question ids in the study queue. */

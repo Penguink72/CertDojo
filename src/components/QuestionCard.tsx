@@ -1,3 +1,4 @@
+import {ReasoningSteps} from './ReasoningSteps';
 import React, {useEffect, useRef, useState} from 'react';
 import {motion} from 'framer-motion';
 import confetti from 'canvas-confetti';
@@ -5,7 +6,7 @@ import {ArrowRight, SkipForward, AlertCircle, CheckCircle2} from 'lucide-react';
 import type {Question} from '../types';
 import {useQuizStore, type AnswerResult} from '../store/useQuizStore';
 import {QUESTION_TYPES} from '../utils/contentEditor';
-import {useResolvedMediaUrl} from '../utils/useResolvedMediaUrl';
+import {QuestionMedia} from './QuestionMedia';
 import {playQuizSound} from '../utils/soundEffects';
 import {MultipleAnswerInput} from './inputs/MultipleAnswerInput';
 import {MultipleChoiceInput} from './inputs/MultipleChoiceInput';
@@ -14,6 +15,7 @@ import {KeywordsInput} from './inputs/KeywordsInput';
 import {MatchingInput} from './inputs/MatchingInput';
 import {WordBankInput} from './inputs/WordBankInput';
 import {RichText} from './RichText';
+import {EmbeddedQuestionImage} from './EmbeddedQuestionImage';
 
 const CONFETTI_COOLDOWN_MS = 700;
 let lastConfettiAt = 0;
@@ -65,42 +67,6 @@ function findScrollableParent(element: HTMLElement): HTMLElement | null {
     return null;
 }
 
-function QuestionMedia({media}: {media: string}) {
-    const {resolvedUrl, isVideo, loading, error} = useResolvedMediaUrl(media);
-
-    if (loading) {
-        return (
-            <div className="mb-4 flex items-center justify-center h-32 bg-slate-100 dark:bg-slate-700 rounded-lg">
-                <span className="text-slate-500 dark:text-slate-400 text-sm">Loading media...</span>
-            </div>
-        );
-    }
-    if (error || !resolvedUrl) {
-        return (
-            <div className="mb-4 flex items-center justify-center h-24 bg-red-50 dark:bg-red-900/20 rounded-lg border border-red-200 dark:border-red-800">
-                <span className="text-red-500 dark:text-red-400 text-sm">Failed to load media</span>
-            </div>
-        );
-    }
-    if (isVideo) {
-        return (
-            <video
-                src={resolvedUrl}
-                controls
-                className="mb-4 max-w-full max-h-80 rounded-lg border border-slate-200 dark:border-slate-700 mx-auto"
-                title="Question video"
-            />
-        );
-    }
-    return (
-        <img
-            src={resolvedUrl}
-            alt="Question illustration"
-            className="mb-4 max-w-full max-h-64 rounded-lg border border-slate-200 dark:border-slate-700 object-contain mx-auto"
-        />
-    );
-}
-
 const AnswerPill: React.FC<{children: React.ReactNode}> = ({children}) => (
     <span className="px-2 py-1 bg-green-100 dark:bg-green-900/50 text-green-800 dark:text-green-300 rounded font-semibold">
         {children}
@@ -109,20 +75,26 @@ const AnswerPill: React.FC<{children: React.ReactNode}> = ({children}) => (
 
 function CorrectAnswer({question}: {question: Question}) {
     switch (question.type) {
-        case 'multiple_choice':
+        case 'multiple_choice': {
+            const image = question.choiceImages?.[question.answerIndex];
             return (
                 <div className="flex mt-1">
                     <AnswerPill>
                         <RichText inline>{question.choices[question.answerIndex]}</RichText>
+                        {image && <EmbeddedQuestionImage src={image} alt="正確選項圖片" />}
                     </AnswerPill>
                 </div>
             );
+        }
         case 'multiple_answer':
             return (
                 <div className="flex flex-wrap gap-2 mt-1">
                     {question.answerIndices.map((i) => (
                         <AnswerPill key={i}>
                             <RichText inline>{question.choices[i]}</RichText>
+                            {question.choiceImages?.[i] && (
+                                <EmbeddedQuestionImage src={question.choiceImages[i]} alt={`正確選項 ${i + 1}`} />
+                            )}
                         </AnswerPill>
                     ))}
                 </div>
@@ -240,6 +212,7 @@ export const QuestionCard: React.FC<Props> = ({question, onFeedbackVisibilityCha
                 <div className="flex justify-between items-start gap-4 mb-4">
                     <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium uppercase bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300">
                         {typeLabel}
+                        {question.learningLevel ? ' · ' + question.learningLevel : ''}
                     </span>
                     {!hasSubmitted && (
                         <button
@@ -254,6 +227,9 @@ export const QuestionCard: React.FC<Props> = ({question, onFeedbackVisibilityCha
                 </div>
 
                 {question.media && <QuestionMedia media={question.media} />}
+                {question.promptImages?.map((src, index) => (
+                    <EmbeddedQuestionImage key={index} src={src} alt={`題幹圖片 ${index + 1}`} />
+                ))}
 
                 <div
                     role="heading"
@@ -330,6 +306,7 @@ export const QuestionCard: React.FC<Props> = ({question, onFeedbackVisibilityCha
                                         <RichText>{result.explanation}</RichText>
                                     </div>
                                 )}
+                                <ReasoningSteps question={question} />
                                 {!result.correct && (
                                     <div className="mt-3 p-3 bg-white dark:bg-slate-900/50 rounded-lg border border-red-100 dark:border-red-900/30 text-sm">
                                         <span className="font-semibold text-red-800 dark:text-red-300 block mb-1">

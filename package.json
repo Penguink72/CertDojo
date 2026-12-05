@@ -3,7 +3,7 @@
     "private": true,
     "version": "0.0.0",
     "type": "module",
-    "homepage": "https://requizle.github.io/requizle-web/",
+    "homepage": "https://penguink72.github.io/CertDojo/",
     "engines": {
         "node": "^20.19.0 || >=22.12.0"
     },
@@ -16,10 +16,17 @@
         "format:check": "prettier --check .",
         "type-check": "tsc -b",
         "test": "vitest run",
+        "test:import": "node --test scripts/import-levelup.node-check.mjs",
         "test:watch": "vitest",
         "test:coverage": "vitest run --coverage",
         "predeploy": "npm run build",
-        "deploy": "gh-pages -d dist"
+        "deploy": "gh-pages -d dist",
+        "test:exam": "node --test scripts/exam.node-check.mjs",
+        "test:reasoning": "node --test scripts/reasoning.node-check.mjs",
+        "test:knowledge": "node --test scripts/knowledge.node-check.mjs",
+        "prepare:bank": "node scripts/prepare-offline-bank.mjs",
+        "prebuild": "npm run prepare:bank",
+        "test:offline": "node --test scripts/offline-bank.node-check.mjs"
     },
     "dependencies": {
         "canvas-confetti": "^1.9.4",

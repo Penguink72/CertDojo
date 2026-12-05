@@ -1,0 +1,22 @@
+{
+    "sourceCommit": "14cfc25ba23777b11d1ab8a9ea9ff55e85f58393",
+    "sourceTotal": 1018,
+    "structurallyConvertible": 1015,
+    "quarantine": [
+        {
+            "id": "90008-03-013",
+            "error": "Error: unsafe or whole-page image; needs original crop review"
+        },
+        {
+            "id": "90009-04-002",
+            "error": "Error: unsafe or whole-page image; needs original crop review"
+        },
+        {
+            "id": "90009-04-069",
+            "error": "Error: unsafe or whole-page image; needs original crop review"
+        }
+    ],
+    "verifiedPilotIds": ["00700-01-001", "00700-02-008", "00700-03-015", "00700-03-036", "00700-18-008"],
+    "pilotImageCount": 10,
+    "note": "All source metadata was passed through converter with mock image reader. Only pilot PNGs fetched and header checked; no full PDF verification."
+}

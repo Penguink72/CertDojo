@@ -4,6 +4,7 @@ import {clsx} from 'clsx';
 import {motion} from 'framer-motion';
 import {CheckSquare, Square} from 'lucide-react';
 import {RichText} from '../RichText';
+import {EmbeddedQuestionImage} from '../EmbeddedQuestionImage';
 
 interface Props {
     question: MultipleAnswerQuestion;
@@ -79,6 +80,12 @@ export const MultipleAnswerInput: React.FC<Props> = ({question, onAnswer, submit
                             </div>
                             <span className="text-lg font-medium">
                                 <RichText inline>{choice}</RichText>
+                                {question.choiceImages?.[index] && (
+                                    <EmbeddedQuestionImage
+                                        src={question.choiceImages[index]}
+                                        alt={`選項 ${index + 1}`}
+                                    />
+                                )}
                             </span>
                         </motion.button>
                     );

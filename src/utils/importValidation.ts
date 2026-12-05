@@ -8,11 +8,14 @@ import type {
     Profile,
     ProgressMap,
     SessionState,
-    StudyMode
+    StudyMode,
+    LearningFilter,
+    LearningLevel
 } from '../types';
 import {v4 as uuidv4} from 'uuid';
 import {hasDuplicateStrings, hasEnoughWordBankEntries} from './validationHelpers';
 import {isRecord} from './typeGuards';
+import {validChoiceImages, validPromptImages} from './questionImages';
 
 interface MediaReference {
     path: string;
@@ -154,13 +157,30 @@ function sanitizeSessionState(session: unknown, subjects: Subject[]): SessionSta
     const input = isRecord(session) ? session : {};
     const subject = subjects.find((s) => s.id === input.subjectId);
     const topicIds = new Set(subject?.topics.map((t) => t.id) ?? []);
-    const questionIds = new Set(subject?.topics.flatMap((t) => t.questions.map((q) => q.id)) ?? []);
+    const learningFilter: LearningFilter =
+        input.learningFilter === 'L1' ||
+        input.learningFilter === 'L2' ||
+        input.learningFilter === 'L3' ||
+        input.learningFilter === 'unclassified'
+            ? input.learningFilter
+            : 'all';
+    const questionIds = new Set(
+        subject?.topics
+            .flatMap((t) => t.questions)
+            .filter(
+                (q) =>
+                    learningFilter === 'all' ||
+                    (learningFilter === 'unclassified' ? !q.learningLevel : q.learningLevel === learningFilter)
+            )
+            .map((q) => q.id) ?? []
+    );
     const knownIds = (value: unknown, known: Set<string>) =>
         Array.isArray(value) ? value.filter((id): id is string => typeof id === 'string' && known.has(id)) : [];
 
     return {
         subjectId: subject?.id ?? null,
         selectedTopicIds: knownIds(input.selectedTopicIds, topicIds),
+        ...(learningFilter !== 'all' ? {learningFilter} : {}),
         mode: isStudyMode(input.mode) ? input.mode : 'topic_order',
         includeMastered: typeof input.includeMastered === 'boolean' ? input.includeMastered : false,
         queue: knownIds(input.queue, questionIds),
@@ -247,13 +267,32 @@ function validateQuestion(input: unknown, index: number, topicName: string, topi
     const invalid = (problem: string) => new Error(`Invalid ${type} ${position}: ${problem}`);
     const explanation = optionalTrimmedString(input.explanation);
     const media = optionalTrimmedString(input.media);
-    const base = {
+    const learningLevel = input.learningLevel;
+    if (learningLevel !== undefined && learningLevel !== 'L1' && learningLevel !== 'L2' && learningLevel !== 'L3') {
+        throw invalid('invalid learningLevel');
+    }
+    const promptImages = input.promptImages;
+    if (promptImages !== undefined && !validPromptImages(promptImages)) {
+        throw invalid('invalid promptImages');
+    }
+    const base: {
+        id: string;
+        type: QuestionType;
+        prompt: string;
+        topicId: string;
+        explanation?: string;
+        media?: string;
+        promptImages?: string[];
+        learningLevel?: LearningLevel;
+    } = {
         id: idOrNew(input.id, 'q'),
         type,
         prompt: prompt.trim(),
         topicId,
         ...(explanation ? {explanation} : {}),
-        ...(media ? {media} : {})
+        ...(media ? {media} : {}),
+        ...(promptImages !== undefined ? {promptImages} : {}),
+        ...(learningLevel !== undefined ? {learningLevel} : {})
     };
 
     switch (type) {
@@ -265,13 +304,26 @@ function validateQuestion(input: unknown, index: number, topicName: string, topi
             if (!isCount(answerIndex) || answerIndex >= choices.length) {
                 throw invalid('missing or invalid "answerIndex"');
             }
-            return {...base, type, choices: trimAll(choices), answerIndex};
+            const choiceImages = input.choiceImages;
+            if (choiceImages !== undefined && !validChoiceImages(choiceImages, choices.length)) {
+                throw invalid('invalid choiceImages');
+            }
+            return {
+                ...base,
+                type,
+                choices: trimAll(choices),
+                answerIndex,
+                ...(choiceImages !== undefined ? {choiceImages} : {})
+            };
         }
 
         case 'multiple_answer': {
-            const {choices, answerIndices} = input;
+            const {choices, answerIndices, choiceImages} = input;
             if (!isChoiceList(choices)) {
                 throw invalid('missing or invalid "choices" (at least two, none blank)');
+            }
+            if (choiceImages !== undefined && !validChoiceImages(choiceImages, choices.length)) {
+                throw invalid('invalid choiceImages');
             }
             if (!Array.isArray(answerIndices) || answerIndices.length === 0) {
                 throw invalid('missing or invalid "answerIndices" array');
@@ -286,7 +338,8 @@ function validateQuestion(input: unknown, index: number, topicName: string, topi
                 ...base,
                 type,
                 choices: trimAll(choices),
-                answerIndices: [...(answerIndices as number[])].sort((a, b) => a - b)
+                answerIndices: [...(answerIndices as number[])].sort((a, b) => a - b),
+                ...(choiceImages !== undefined ? {choiceImages} : {})
             };
         }
 

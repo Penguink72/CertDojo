@@ -1,4 +1,5 @@
 import React, {useState} from 'react';
+import {Link} from 'react-router-dom';
 import {useQuizStore} from '../store/useQuizStore';
 import {DEFAULT_SESSION_STATE} from '../store/defaults';
 import {QuestionCard} from './QuestionCard';
@@ -38,6 +39,12 @@ export const CenterArea: React.FC = () => {
                 </div>
                 <h2 className="text-xl font-semibold text-slate-700 dark:text-slate-200 mb-2">Ready to study?</h2>
                 <p>Select a subject from the sidebar to begin.</p>
+                <Link to="/exam" className="btn-primary mt-4">
+                    模擬考試
+                </Link>
+                <Link to="/knowledge" className="text-sm underline">
+                    電學推演
+                </Link>
             </div>
         );
     }
@@ -67,6 +74,12 @@ export const CenterArea: React.FC = () => {
                     <RotateCcw size={18} />
                     Start over
                 </button>
+                <Link to="/exam" className="underline">
+                    模擬考試
+                </Link>
+                <Link to="/knowledge" className="text-sm underline">
+                    電學推演
+                </Link>
                 <SimpleConfirmModal
                     open={reviewMasteredOpen}
                     title="Review mastered questions?"
@@ -96,6 +109,12 @@ export const CenterArea: React.FC = () => {
         <div className="flex-1 flex flex-col h-full">
             <div className="shrink-0 p-4 md:p-6 flex justify-between items-center bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm border-b border-slate-100 dark:border-slate-700 z-20">
                 <div className="flex items-center gap-3">
+                    <Link to="/exam" className="text-sm font-medium underline">
+                        模擬考試
+                    </Link>
+                    <Link to="/knowledge" className="text-sm underline">
+                        電學推演
+                    </Link>
                     {currentTopic && (
                         <span className="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold uppercase tracking-wide">
                             {currentTopic.name}

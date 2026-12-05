@@ -1,6 +1,6 @@
 import {create} from 'zustand';
 import {persist, createJSONStorage} from 'zustand/middleware';
-import type {Subject, StudyMode, Profile, SubjectExportV1, Question} from '../types';
+import type {Subject, StudyMode, Profile, SubjectExportV1, Question, SessionState} from '../types';
 import {validateProfileImport} from '../utils/importValidation';
 import {normalizeRequeueGapRange} from '../utils/quizLogic';
 import {indexedDBStorage} from '../utils/indexedDBStorage';
@@ -49,6 +49,8 @@ export interface QuizState {
     startSession: (subjectId: string) => void;
     toggleTopic: (topicId: string) => void;
     selectAllTopics: () => void;
+    selectStudyTopics: (topicIds: string[]) => void;
+    setLearningFilter: (filter: NonNullable<SessionState['learningFilter']>) => void;
     setMode: (mode: StudyMode) => void;
     setIncludeMastered: (include: boolean) => void;
     restartQueue: () => void;
