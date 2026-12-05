@@ -1,0 +1,32 @@
+name: Format candidate once
+on:
+  push:
+    branches: [feat/cd-a0-a2]
+permissions:
+  contents: write
+jobs:
+  format:
+    if: github.repository == 'Penguink72/CertDojo' && github.ref == 'refs/heads/feat/cd-a0-a2' && contains(github.event.head_commit.message, '[format-once]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: feat/cd-a0-a2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.x'
+          cache: npm
+      - run: npm ci
+      - name: Format tracked candidate and remove this temporary workflow
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          npm run format
+          git diff --check
+          npm run format:check
+          git diff --stat
+          git rm .github/workflows/format-candidate-once.yml
+          git add -u
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Apply Prettier formatting to CertDojo candidate"
+          git push origin HEAD:refs/heads/feat/cd-a0-a2
