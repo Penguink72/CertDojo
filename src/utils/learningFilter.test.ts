@@ -40,8 +40,16 @@ describe('indoor wiring stages', () => {
         const subject = {
             id: 's',
             name: 'S',
-            topics: ['00700-03', '00700-11', '00700-08', '00700-04', '00700-15', '00700-13', '00700-01', '90006-01']
-                .map((id) => ({id, name: id, questions: []}))
+            topics: [
+                '00700-03',
+                '00700-11',
+                '00700-08',
+                '00700-04',
+                '00700-15',
+                '00700-13',
+                '00700-01',
+                '90006-01'
+            ].map((id) => ({id, name: id, questions: []}))
         };
         expect(indoorWiringStageTopics(subject, 1)).toEqual(['00700-03', '00700-11', '00700-08']);
         expect(indoorWiringStageTopics(subject, 2)).toEqual(['00700-04', '00700-15', '00700-13']);

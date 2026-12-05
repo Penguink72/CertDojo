@@ -373,8 +373,11 @@ export const LeftSidebar: React.FC = () => {
                                                 className="block w-full rounded border px-2 py-1 text-left text-xs"
                                                 onClick={() => selectStudyTopics(ids)}
                                             >
-                                                {stage === 1 ? '一、儀表／電動機／配電箱' :
-                                                    stage === 2 ? '二、導線／接地／變壓器' : '三、其餘專業工作項目'}
+                                                {stage === 1
+                                                    ? '一、儀表／電動機／配電箱'
+                                                    : stage === 2
+                                                      ? '二、導線／接地／變壓器'
+                                                      : '三、其餘專業工作項目'}
                                             </button>
                                         );
                                     })}

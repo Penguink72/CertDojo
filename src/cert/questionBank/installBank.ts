@@ -13,11 +13,18 @@ export async function prepareIndoorWiringBank(onProgress: BankProgress): Promise
     const professional = subjects.find((s) => s.id === 'indoor-wiring-c');
     const common = subjects.find((s) => s.id === 'indoor-wiring-common-116');
     const questions = subjects.flatMap((s) => s.topics.flatMap((t) => t.questions));
-    if (subjects.length !== 2 || professional?.topics.flatMap((t) => t.questions).length !== 618 ||
+    if (
+        subjects.length !== 2 ||
+        professional?.topics.flatMap((t) => t.questions).length !== 618 ||
         common?.topics.flatMap((t) => t.questions).length !== 400 ||
-        questions.length !== 1018 || new Set(questions.map((q) => q.id)).size !== 1018 ||
-        questions.filter((q) => q.promptImages?.length ||
-            ((q.type === 'multiple_choice' || q.type === 'multiple_answer') && q.choiceImages?.some(Boolean))).length !== 69) {
+        questions.length !== 1018 ||
+        new Set(questions.map((q) => q.id)).size !== 1018 ||
+        questions.filter(
+            (q) =>
+                q.promptImages?.length ||
+                ((q.type === 'multiple_choice' || q.type === 'multiple_answer') && q.choiceImages?.some(Boolean))
+        ).length !== 69
+    ) {
         throw new Error('題庫數量或原圖不完整');
     }
     onProgress(1, 1);

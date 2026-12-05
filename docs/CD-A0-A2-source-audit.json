@@ -16,13 +16,7 @@
             "error": "Error: unsafe or whole-page image; needs original crop review"
         }
     ],
-    "verifiedPilotIds": [
-        "00700-01-001",
-        "00700-02-008",
-        "00700-03-015",
-        "00700-03-036",
-        "00700-18-008"
-    ],
+    "verifiedPilotIds": ["00700-01-001", "00700-02-008", "00700-03-015", "00700-03-036", "00700-18-008"],
     "pilotImageCount": 10,
     "note": "All source metadata was passed through converter with mock image reader. Only pilot PNGs fetched and header checked; no full PDF verification."
 }

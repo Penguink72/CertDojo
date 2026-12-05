@@ -1,7 +1,12 @@
 import type {Subject, MultipleChoiceQuestion, LearningFilter} from '../../types';
 
 export const COMMON_TOPICS: string[];
-export interface ExamConfig {count: number; minutes: number; topicIds: string[]; level: LearningFilter}
+export interface ExamConfig {
+    count: number;
+    minutes: number;
+    topicIds: string[];
+    level: LearningFilter;
+}
 export interface ExamState {
     questions: MultipleChoiceQuestion[];
     answers: Record<string, number>;

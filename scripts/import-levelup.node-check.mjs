@@ -59,7 +59,6 @@ test('five pilot items keep exact source IDs, answers and image indices', async 
     assert.equal(makeSubject(questions, {sections}, true).id, subject.id);
 });
 
-
 test('all 1,018 source records can be converted without losing answers or image positions', async () => {
     const source = JSON.parse(
         await readFile(new URL('../public/banks/indoor-wiring-c/source-questions.json', import.meta.url))

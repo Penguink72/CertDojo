@@ -1,11 +1,13 @@
 export const COMMON_TOPICS = ['90006-01', '90007-02', '90008-03', '90009-04'];
 
 function eligible(question) {
-    return question.type === 'multiple_choice' &&
+    return (
+        question.type === 'multiple_choice' &&
         question.choices.length === 4 &&
         Number.isInteger(question.answerIndex) &&
         question.answerIndex >= 0 &&
-        question.answerIndex < 4;
+        question.answerIndex < 4
+    );
 }
 
 function unique(items) {
@@ -23,11 +25,17 @@ function sample(items, count, rng) {
 }
 
 export function customPool(subjects, topicIds = [], level = 'all') {
-    return unique(subjects.flatMap((s) => s.topics)
-        .filter((t) => !topicIds.length || topicIds.includes(t.id))
-        .flatMap((t) => t.questions)
-        .filter((q) => eligible(q) && (level === 'all' ||
-            (level === 'unclassified' ? !q.learningLevel : q.learningLevel === level))));
+    return unique(
+        subjects
+            .flatMap((s) => s.topics)
+            .filter((t) => !topicIds.length || topicIds.includes(t.id))
+            .flatMap((t) => t.questions)
+            .filter(
+                (q) =>
+                    eligible(q) &&
+                    (level === 'all' || (level === 'unclassified' ? !q.learningLevel : q.learningLevel === level))
+            )
+    );
 }
 
 export function buildOfficialExam(subjects, rng = Math.random) {
@@ -48,18 +56,34 @@ export function buildOfficialExam(subjects, rng = Math.random) {
 }
 
 export function buildCustomExam(subjects, config, rng = Math.random) {
-    if (!Number.isInteger(config.count) || config.count < 1 || config.count > 1018) throw new Error('題數須為 1–1018 的整數');
-    if (!Number.isInteger(config.minutes) || config.minutes < 1 || config.minutes > 180) throw new Error('時間須為 1–180 分鐘');
+    if (!Number.isInteger(config.count) || config.count < 1 || config.count > 1018)
+        throw new Error('題數須為 1–1018 的整數');
+    if (!Number.isInteger(config.minutes) || config.minutes < 1 || config.minutes > 180)
+        throw new Error('時間須為 1–180 分鐘');
     return sample(customPool(subjects, config.topicIds, config.level), config.count, rng);
 }
 
 export function startExam(questions, minutes, now = Date.now()) {
-    if (!questions.length || unique(questions).length !== questions.length || !questions.every(eligible) ||
-        !Number.isInteger(minutes) || minutes < 1 || minutes > 180 || !Number.isFinite(now)) {
+    if (
+        !questions.length ||
+        unique(questions).length !== questions.length ||
+        !questions.every(eligible) ||
+        !Number.isInteger(minutes) ||
+        minutes < 1 ||
+        minutes > 180 ||
+        !Number.isFinite(now)
+    ) {
         throw new Error('測驗設定無效');
     }
-    return {questions: structuredClone(questions), answers: {}, flags: [], index: 0, startedAt: now,
-        deadline: now + minutes * 60000, submittedAt: null};
+    return {
+        questions: structuredClone(questions),
+        answers: {},
+        flags: [],
+        index: 0,
+        startedAt: now,
+        deadline: now + minutes * 60000,
+        submittedAt: null
+    };
 }
 
 export function remainingSeconds(exam, now = Date.now()) {
@@ -74,7 +98,12 @@ export function updateExam(exam, action, now = Date.now()) {
     if (exam.submittedAt !== null) return exam;
     if (now >= exam.deadline) return submitExam(exam, now);
     const q = exam.questions[exam.index];
-    if (action.type === 'answer' && Number.isInteger(action.index) && action.index >= 0 && action.index < q.choices.length) {
+    if (
+        action.type === 'answer' &&
+        Number.isInteger(action.index) &&
+        action.index >= 0 &&
+        action.index < q.choices.length
+    ) {
         return {...exam, answers: {...exam.answers, [q.id]: action.index}};
     }
     if (action.type === 'clear') {
@@ -83,9 +112,17 @@ export function updateExam(exam, action, now = Date.now()) {
         return {...exam, answers};
     }
     if (action.type === 'flag') {
-        return {...exam, flags: exam.flags.includes(q.id) ? exam.flags.filter((id) => id !== q.id) : [...exam.flags, q.id]};
+        return {
+            ...exam,
+            flags: exam.flags.includes(q.id) ? exam.flags.filter((id) => id !== q.id) : [...exam.flags, q.id]
+        };
     }
-    if (action.type === 'goto' && Number.isInteger(action.index) && action.index >= 0 && action.index < exam.questions.length) {
+    if (
+        action.type === 'goto' &&
+        Number.isInteger(action.index) &&
+        action.index >= 0 &&
+        action.index < exam.questions.length
+    ) {
         return {...exam, index: action.index};
     }
     return exam;
@@ -95,7 +132,11 @@ export function gradeExam(exam) {
     if (exam.submittedAt === null) throw new Error('尚未交卷');
     const rows = exam.questions.map((question) => {
         const answer = exam.answers[question.id] ?? null;
-        return {question, answer, status: answer === null ? 'blank' : answer === question.answerIndex ? 'correct' : 'wrong'};
+        return {
+            question,
+            answer,
+            status: answer === null ? 'blank' : answer === question.answerIndex ? 'correct' : 'wrong'
+        };
     });
     const correct = rows.filter((r) => r.status === 'correct').length;
     const wrong = rows.filter((r) => r.status === 'wrong').length;
@@ -106,6 +147,14 @@ export function gradeExam(exam) {
         levels[key] ??= {correct: 0, wrong: 0, blank: 0};
         levels[key][row.status]++;
     }
-    return {total, correct, wrong, blank: total - correct - wrong, score: 100 * correct / total,
-        passed: correct * 100 >= total * 60, rows, levels};
+    return {
+        total,
+        correct,
+        wrong,
+        blank: total - correct - wrong,
+        score: (100 * correct) / total,
+        passed: correct * 100 >= total * 60,
+        rows,
+        levels
+    };
 }

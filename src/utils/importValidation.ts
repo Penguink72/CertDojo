@@ -275,7 +275,16 @@ function validateQuestion(input: unknown, index: number, topicName: string, topi
     if (promptImages !== undefined && !validPromptImages(promptImages)) {
         throw invalid('invalid promptImages');
     }
-    const base: {id: string; type: QuestionType; prompt: string; topicId: string; explanation?: string; media?: string; promptImages?: string[]; learningLevel?: LearningLevel} = {
+    const base: {
+        id: string;
+        type: QuestionType;
+        prompt: string;
+        topicId: string;
+        explanation?: string;
+        media?: string;
+        promptImages?: string[];
+        learningLevel?: LearningLevel;
+    } = {
         id: idOrNew(input.id, 'q'),
         type,
         prompt: prompt.trim(),

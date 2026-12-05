@@ -72,8 +72,22 @@ export function AppRoutes() {
         <BrowserRouter basename={basename}>
             <Routes>
                 <Route path="/" element={<StudyShell />} />
-                <Route path="/knowledge" element={<Suspense fallback={pageLoadingFallback}><KnowledgePage /></Suspense>} />
-                <Route path="/exam" element={<Suspense fallback={pageLoadingFallback}><ExamPage /></Suspense>} />
+                <Route
+                    path="/knowledge"
+                    element={
+                        <Suspense fallback={pageLoadingFallback}>
+                            <KnowledgePage />
+                        </Suspense>
+                    }
+                />
+                <Route
+                    path="/exam"
+                    element={
+                        <Suspense fallback={pageLoadingFallback}>
+                            <ExamPage />
+                        </Suspense>
+                    }
+                />
                 <Route
                     path="/edit"
                     element={

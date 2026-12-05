@@ -42,7 +42,13 @@ export async function convertQuestion(q, loadImage) {
     }
     const images = q.sourceImages?.length ? q.sourceImages : q.sourceImage ? [q.sourceImage] : [];
     const placeholders = q.options.some((v) => /^圖示選項\s*\d+$/.test(v));
-    if (images.some((v) => !REVIEWED_IMAGE_PATHS.has(v) && (!/^\/question-images\/[A-Za-z0-9_-]+\.png$/.test(v) || /-page-\d+\.png$/.test(v)))) {
+    if (
+        images.some(
+            (v) =>
+                !REVIEWED_IMAGE_PATHS.has(v) &&
+                (!/^\/question-images\/[A-Za-z0-9_-]+\.png$/.test(v) || /-page-\d+\.png$/.test(v))
+        )
+    ) {
         throw new Error('unsafe or whole-page image; needs original crop review');
     }
     if (q.hasFigure && !images.length) throw new Error('missing figure');

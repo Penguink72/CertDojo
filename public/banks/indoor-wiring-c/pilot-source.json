@@ -57,15 +57,8 @@
             "number": 1,
             "kind": "single",
             "prompt": "中華民國國家標準 CNS 屋內配線設計圖符號，交流伏特計為下列何者？",
-            "options": [
-                "圖示選項 1",
-                "圖示選項 2",
-                "圖示選項 3",
-                "圖示選項 4"
-            ],
-            "answers": [
-                3
-            ],
+            "options": ["圖示選項 1", "圖示選項 2", "圖示選項 3", "圖示選項 4"],
+            "answers": [3],
             "sourcePage": 2,
             "hasFigure": true,
             "examId": "indoor-wiring-c",
@@ -88,15 +81,8 @@
             "number": 8,
             "kind": "single",
             "prompt": "如下圖所示 25mm 測微計之指示為多少？",
-            "options": [
-                "9.15",
-                "8.69",
-                "8.54",
-                "7.64"
-            ],
-            "answers": [
-                2
-            ],
+            "options": ["9.15", "8.69", "8.54", "7.64"],
+            "answers": [2],
             "sourcePage": 6,
             "hasFigure": true,
             "examId": "indoor-wiring-c",
@@ -113,15 +99,8 @@
             "number": 15,
             "kind": "single",
             "prompt": "線電流為 10A 之平衡三相三線式負載系統，以鉤式電流表任鉤其中二線量測電流時，其值為多少 A？",
-            "options": [
-                "0",
-                "10",
-                "圖示選項 3",
-                "30"
-            ],
-            "answers": [
-                2
-            ],
+            "options": ["0", "10", "圖示選項 3", "30"],
+            "answers": [2],
             "sourcePage": 9,
             "hasFigure": true,
             "examId": "indoor-wiring-c",
@@ -144,15 +123,8 @@
             "number": 36,
             "kind": "single",
             "prompt": "直流電壓 100 伏加在 20Ω電阻之兩端，流過電阻的電流為多少 A？",
-            "options": [
-                "5",
-                "10",
-                "15",
-                "20"
-            ],
-            "answers": [
-                1
-            ],
+            "options": ["5", "10", "15", "20"],
+            "answers": [1],
             "sourcePage": 10,
             "hasFigure": false,
             "examId": "indoor-wiring-c"
@@ -167,15 +139,8 @@
             "number": 8,
             "kind": "single",
             "prompt": "如下圖電路所示，電路中所能產生之動作為",
-            "options": [
-                "能 ON，不能 OFF",
-                "寸動控制",
-                "能 OFF，不能 ON",
-                "能 ON，能 OFF"
-            ],
-            "answers": [
-                1
-            ],
+            "options": ["能 ON，不能 OFF", "寸動控制", "能 OFF，不能 ON", "能 ON，能 OFF"],
+            "answers": [1],
             "sourcePage": 38,
             "hasFigure": true,
             "examId": "indoor-wiring-c",

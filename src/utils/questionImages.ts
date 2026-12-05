@@ -12,5 +12,7 @@ export function validPromptImages(value: unknown): value is string[] {
 }
 
 export function validChoiceImages(value: unknown, count: number): value is (string | null)[] {
-    return Array.isArray(value) && value.length === count && value.every((item) => item === null || isEmbeddedImage(item));
+    return (
+        Array.isArray(value) && value.length === count && value.every((item) => item === null || isEmbeddedImage(item))
+    );
 }

@@ -1,7 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {buildOfficialExam, buildCustomExam, startExam, updateExam, submitExam, gradeExam, remainingSeconds, customPool, COMMON_TOPICS} from '../src/cert/mockExam/exam.mjs';
+import {
+    buildOfficialExam,
+    buildCustomExam,
+    startExam,
+    updateExam,
+    submitExam,
+    gradeExam,
+    remainingSeconds,
+    customPool,
+    COMMON_TOPICS
+} from '../src/cert/mockExam/exam.mjs';
 
 const bank = JSON.parse(await readFile(new URL('../public/banks/indoor-wiring-c/bank-template.json', import.meta.url)));
 const subjects = bank.subjects;
@@ -19,7 +29,10 @@ test('custom chapter and level filter', () => {
     q.topics[0].questions[0].learningLevel = 'L2';
     const pool = customPool([q], [q.topics[0].id], 'L2');
     assert.equal(pool.length, 1);
-    assert.equal(buildCustomExam([q], {count: 1, minutes: 2, topicIds: [q.topics[0].id], level: 'L2'}, rng)[0].id, pool[0].id);
+    assert.equal(
+        buildCustomExam([q], {count: 1, minutes: 2, topicIds: [q.topics[0].id], level: 'L2'}, rng)[0].id,
+        pool[0].id
+    );
     assert.throws(() => buildCustomExam([q], {count: 2, minutes: 2, topicIds: [q.topics[0].id], level: 'L2'}, rng));
 });
 test('navigation, answer change, clear and flag', () => {
