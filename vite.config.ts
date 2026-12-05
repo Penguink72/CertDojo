@@ -77,7 +77,9 @@ export default defineConfig({
                 ]
             },
             workbox: {
-                globIgnores: ['**/assets/prism/*.js']
+                globPatterns: ['**/*.{js,css,html,svg,png,ico,woff,woff2}', 'banks/indoor-wiring-c/offline.json'],
+                globIgnores: ['**/assets/prism/*.js', '**/404.html'],
+                maximumFileSizeToCacheInBytes: 8 * 1024 * 1024
             }
         })
     ],

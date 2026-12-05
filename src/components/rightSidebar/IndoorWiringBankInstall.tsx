@@ -11,7 +11,7 @@ export function IndoorWiringBankInstall() {
         setBusy(true);
         setStatus('讀取題庫…');
         try {
-            const subjects = await prepareIndoorWiringBank((done, total) => setStatus(`取得原圖：${done}/${total}`));
+            const subjects = await prepareIndoorWiringBank((done, total) => setStatus(`讀取完整題庫：${done}/${total}`));
             importSubjects(subjects);
             setStatus('已匯入專業 618 題及共同科目 400 題。');
         } catch (error) {
@@ -25,11 +25,18 @@ export function IndoorWiringBankInstall() {
         <div className="space-y-2 rounded-lg border border-slate-300 dark:border-slate-600 p-3">
             <p className="font-semibold">丙級室內配線題庫</p>
             <p className="text-xs">
-                A13 專業 618 題、116 年共同科目候選 400 題。首次安裝需要網路。
+                A13 專業 618 題、116 年共同科目候選 400 題。完整題庫已由發布端打包；首次載入網站後可離線使用（需完成 PWA 快取）。
             </p>
             <button type="button" disabled={busy} onClick={() => void install()} className="btn-primary w-full">
                 {busy ? '匯入中…' : '安裝 1,018 題（含原圖）'}
             </button>
+            <a
+                href={`${import.meta.env.BASE_URL}banks/indoor-wiring-c/offline.json`}
+                download="certdojo-indoor-wiring-complete.json"
+                className="block text-xs underline"
+            >
+                下載完整含圖題庫（可獨立備份及匯入）
+            </a>
             <a
                 href={`${import.meta.env.BASE_URL}banks/indoor-wiring-c/text-only.json`}
                 download="certdojo-text-only.json"

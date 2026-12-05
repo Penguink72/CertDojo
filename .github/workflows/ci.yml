@@ -51,6 +51,8 @@ jobs:
       - run: npm run test:import
       - run: npm run test:exam
       - run: npm run test:reasoning
+      - run: npm run test:knowledge
+      - run: npm run test:offline
       - run: npm run test:coverage
 
       - name: Coverage Summary

@@ -35,3 +35,7 @@ test-data/
 
 # Candidate banks produced by the importer
 /generated/
+
+# Generated complete bank (build output, not a second committed copy)
+/public/banks/indoor-wiring-c/offline.json
+/public/banks/indoor-wiring-c/offline.json.tmp
