@@ -9,7 +9,8 @@ import type {
     ProgressMap,
     SessionState,
     StudyMode,
-    LearningFilter
+    LearningFilter,
+    LearningLevel
 } from '../types';
 import {v4 as uuidv4} from 'uuid';
 import {hasDuplicateStrings, hasEnoughWordBankEntries} from './validationHelpers';
@@ -274,7 +275,7 @@ function validateQuestion(input: unknown, index: number, topicName: string, topi
     if (promptImages !== undefined && !validPromptImages(promptImages)) {
         throw invalid('invalid promptImages');
     }
-    const base = {
+    const base: {id: string; type: QuestionType; prompt: string; topicId: string; explanation?: string; media?: string; promptImages?: string[]; learningLevel?: LearningLevel} = {
         id: idOrNew(input.id, 'q'),
         type,
         prompt: prompt.trim(),

@@ -1,6 +1,6 @@
 import {create} from 'zustand';
 import {persist, createJSONStorage} from 'zustand/middleware';
-import type {Subject, StudyMode, Profile, SubjectExportV1, Question} from '../types';
+import type {Subject, StudyMode, Profile, SubjectExportV1, Question, SessionState} from '../types';
 import {validateProfileImport} from '../utils/importValidation';
 import {normalizeRequeueGapRange} from '../utils/quizLogic';
 import {indexedDBStorage} from '../utils/indexedDBStorage';

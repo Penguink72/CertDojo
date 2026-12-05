@@ -75,17 +75,17 @@ const AnswerPill: React.FC<{children: React.ReactNode}> = ({children}) => (
 
 function CorrectAnswer({question}: {question: Question}) {
     switch (question.type) {
-        case 'multiple_choice':
+        case 'multiple_choice': {
+            const image = question.choiceImages?.[question.answerIndex];
             return (
                 <div className="flex mt-1">
                     <AnswerPill>
                         <RichText inline>{question.choices[question.answerIndex]}</RichText>
-                        {question.choiceImages?.[question.answerIndex] && (
-                            <EmbeddedQuestionImage src={question.choiceImages[question.answerIndex]} alt="正確選項圖片" />
-                        )}
+                        {image && <EmbeddedQuestionImage src={image} alt="正確選項圖片" />}
                     </AnswerPill>
                 </div>
             );
+        }
         case 'multiple_answer':
             return (
                 <div className="flex flex-wrap gap-2 mt-1">
