@@ -10,6 +10,7 @@ const CenterArea = lazy(() => import('./components/CenterArea').then((module) =>
 const RightSidebar = lazy(() => import('./components/RightSidebar').then((module) => ({default: module.RightSidebar})));
 const EditorPage = lazy(() => import('./pages/EditorPage').then((module) => ({default: module.EditorPage})));
 const ExamPage = lazy(() => import('./pages/ExamPage').then((module) => ({default: module.ExamPage})));
+const KnowledgePage = lazy(() => import('./pages/KnowledgePage').then((module) => ({default: module.KnowledgePage})));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((module) => ({default: module.NotFoundPage})));
 
 const sidebarLoadingFallback = <div className="p-6 text-sm text-slate-500 dark:text-slate-400">Loading panel...</div>;
@@ -71,6 +72,7 @@ export function AppRoutes() {
         <BrowserRouter basename={basename}>
             <Routes>
                 <Route path="/" element={<StudyShell />} />
+                <Route path="/knowledge" element={<Suspense fallback={pageLoadingFallback}><KnowledgePage /></Suspense>} />
                 <Route path="/exam" element={<Suspense fallback={pageLoadingFallback}><ExamPage /></Suspense>} />
                 <Route
                     path="/edit"

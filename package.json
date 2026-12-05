@@ -22,7 +22,8 @@
         "predeploy": "npm run build",
         "deploy": "gh-pages -d dist",
         "test:exam": "node --test scripts/exam.node-check.mjs",
-        "test:reasoning": "node --test scripts/reasoning.node-check.mjs"
+        "test:reasoning": "node --test scripts/reasoning.node-check.mjs",
+        "test:knowledge": "node --test scripts/knowledge.node-check.mjs"
     },
     "dependencies": {
         "canvas-confetti": "^1.9.4",
