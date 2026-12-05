@@ -8,6 +8,10 @@ import {RichText} from '../components/RichText';
 import {QuestionMedia} from '../components/QuestionMedia';
 import {buildOfficialExam, buildCustomExam, customPool, startExam, remainingSeconds, submitExam, updateExam, gradeExam, type ExamState} from '../cert/mockExam/exam.mjs';
 
+function currentTime() {
+    return Date.now();
+}
+
 function Figures({question}: {question: MultipleChoiceQuestion}) {
     return (
         <>
@@ -42,14 +46,14 @@ export function ExamPage() {
     const [count, setCount] = useState(20);
     const [minutes, setMinutes] = useState(30);
     const [error, setError] = useState('');
-    const [clock, setClock] = useState(() => Date.now());
+    const [clock, setClock] = useState(() => currentTime());
     const [reviewAll, setReviewAll] = useState(false);
     const active = exam !== null && exam.submittedAt === null;
 
     useEffect(() => {
         if (!active) return;
         const tick = () => {
-            const now = Date.now();
+            const now = currentTime();
             setClock(now);
             setExam((current) => current ? updateExam(current, {type: 'tick'}, now) : current);
         };
@@ -72,7 +76,7 @@ export function ExamPage() {
         try {
             const questions = mode === 'official' ? buildOfficialExam(subjects) :
                 buildCustomExam(poolSubjects, {count, minutes, topicIds, level});
-            const now = Date.now();
+            const now = currentTime();
             setExam(startExam(questions, mode === 'official' ? 100 : minutes, now));
             setClock(now);
             setError('');
@@ -155,7 +159,10 @@ export function ExamPage() {
     }
     const question = exam.questions[exam.index];
     const left = remainingSeconds(exam, clock);
-    const act = (action: Parameters<typeof updateExam>[1]) => setExam((current) => current ? updateExam(current, action) : current);
+    const act = (action: Parameters<typeof updateExam>[1]) => {
+        const now = currentTime();
+        setExam((current) => current ? updateExam(current, action, now) : current);
+    };
     return (
         <main className="max-w-3xl mx-auto p-4 md:p-8 space-y-4">
             <header className="sticky top-0 z-10 bg-white dark:bg-slate-900 p-2 border-b">
@@ -188,7 +195,10 @@ export function ExamPage() {
                 <button className={controls} onClick={() => act({type: 'clear'})}>清除答案</button>
                 <button className={controls} onClick={() => act({type: 'flag'})}>{exam.flags.includes(question.id) ? '取消標記' : '標記複查'}</button>
                 <button className="btn-primary" onClick={() => {
-                    if (window.confirm('確定交卷？未答題視為錯誤。')) setExam((current) => current ? submitExam(current) : current);
+                    if (window.confirm('確定交卷？未答題視為錯誤。')) {
+                        const now = currentTime();
+                        setExam((current) => current ? submitExam(current, now) : current);
+                    }
                 }}>交卷</button>
             </div>
         </main>

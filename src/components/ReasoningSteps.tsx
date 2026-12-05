@@ -7,10 +7,14 @@ const display = (n: number) => Number(n.toPrecision(9)).toString();
 export function ReasoningSteps({question}: {question: Question}) {
     const contract = contractForQuestion(question);
     if (!contract) return null;
+    let result;
     try {
-        const result = solve(contract);
-        if (result.status !== 'solved') return null;
-        return (
+        result = solve(contract);
+    } catch {
+        return null;
+    }
+    if (result.status !== 'solved') return null;
+    return (
             <details className="mt-3 rounded border p-3 text-sm">
                 <summary className="cursor-pointer font-medium">規則引擎解題（{result.paths.length} 條路徑）</summary>
                 {contract.note && <p className="mt-2">{contract.note}</p>}
@@ -34,8 +38,5 @@ export function ReasoningSteps({question}: {question: Question}) {
                 ))}
                 {result.truncated && <p>搜尋有上限，未必列出全部解法。</p>}
             </details>
-        );
-    } catch {
-        return null;
-    }
+    );
 }

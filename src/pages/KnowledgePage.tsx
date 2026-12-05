@@ -14,19 +14,21 @@ function BuiltinLab() {
     const item = officialCases.find((c) => c.id === id) ?? officialCases[0];
     const [values, setValues] = useState<Record<string, string>>(() =>
         Object.fromEntries(Object.entries(item.known).map(([k,v])=>[k,String(v)])));
-    let content;
+    let outcome: ReturnType<typeof solve> | undefined;
+    let errorText = '';
     try {
         const known = Object.fromEntries(Object.entries(values).map(([k,v])=>[k,v.trim()===''?NaN:Number(v)]));
-        const result = solve({model:item.model,known,target:item.target});
-        content = result.status === 'solved' ? result.paths.map((path,i)=>(
+        outcome = solve({model:item.model,known,target:item.target});
+    } catch (error) {
+        errorText = error instanceof Error ? error.message : '無法求解';
+    }
+    const content = errorText ? <p role="alert">{errorText}</p> :
+        outcome?.status === 'solved' ? outcome.paths.map((path,i)=>(
             <div key={i} className="border rounded p-2">
-                <p>路徑 {i+1}：{fmt(path.value)} {result.unit}</p>
+                <p>路徑 {i+1}：{fmt(path.value)} {outcome?.unit}</p>
                 {path.steps.map((step,j)=><p key={j}>{step.expression} → {fmt(step.value)} {step.unit}</p>)}
             </div>
         )) : <p>條件不足或搜尋達上限。</p>;
-    } catch (error) {
-        content = <p role="alert">{error instanceof Error ? error.message : '無法求解'}</p>;
-    }
     return <section className="space-y-3 border rounded p-4">
         <h2 className="font-bold">原題即時推演（不修改正式題目）</h2>
         <select className={control} value={id} onChange={(e)=>{
@@ -49,12 +51,19 @@ function CustomLab({record}: {record:Knowledge}) {
     const [confirmed,setConfirmed]=useState(false);
     if(record.kind==='concept') return <div className="space-y-2"><p>{record.from} → {record.relation} → {record.to}</p><p>{record.conditions}</p></div>;
     const known=Object.fromEntries(Object.entries(values).filter(([k,v])=>k!==target&&v.trim()!=='').map(([k,v])=>[k,Number(v)]));
-    let result;
-    if(confirmed) try {
-        const r=solveKnowledge(record,known,target,true);
-        result=r.status==='solved'?<div><p className="font-bold">{target} = {fmt(r.value)} {r.unit}</p>
-            {r.steps.map((s,i)=><p key={i}>{s.output} = {s.expression} → {fmt(s.value)} {s.unit}</p>)}</div>:<p>已知條件不足。</p>;
-    } catch(error) {result=<p role="alert">{error instanceof Error?error.message:'求解失敗'}</p>;}
+    let outcome: ReturnType<typeof solveKnowledge> | undefined;
+    let errorText = '';
+    if (confirmed) {
+        try {
+            outcome = solveKnowledge(record, known, target, true);
+        } catch (error) {
+            errorText = error instanceof Error ? error.message : '求解失敗';
+        }
+    }
+    const result = !confirmed ? null : errorText ? <p role="alert">{errorText}</p> :
+        outcome?.status === 'solved' ? <div><p className="font-bold">{target} = {fmt(outcome.value)} {outcome.unit}</p>
+            {outcome.steps.map((s,i)=><p key={i}>{s.output} = {s.expression} → {fmt(s.value)} {s.unit}</p>)}</div> :
+            <p>已知條件不足。</p>;
     return <div className="space-y-2">
         <p>{record.conditions}</p>
         <label>求解目標<select className={control} value={target} onChange={e=>setTarget(e.target.value)}>
