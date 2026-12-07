@@ -11,9 +11,9 @@ function normalizeAppBase(value: string | undefined): string {
 
 /** Must match `manifest.scope` / `start_url` and end with `/` (Vite convention). */
 const MOBILE = process.env.VITE_CERTDOJO_MOBILE === '1';
-const APP_BASE = MOBILE ? '/' : normalizeAppBase(
-    process.env.VITE_APP_BASE ?? (process.env.NODE_ENV === 'production' ? '/CertDojo/' : '/')
-);
+const APP_BASE = MOBILE
+    ? '/'
+    : normalizeAppBase(process.env.VITE_APP_BASE ?? (process.env.NODE_ENV === 'production' ? '/CertDojo/' : '/'));
 
 /** 308 redirect so `/subpath` and `/subpath?x=1` resolve like static hosts do for directory URLs. */
 function canonicalBaseTrailingSlashRedirect(): Plugin {
@@ -46,43 +46,50 @@ export default defineConfig({
     plugins: [
         ...(APP_BASE === '/' ? [] : [canonicalBaseTrailingSlashRedirect()]),
         react(),
-        ...(MOBILE ? [] : [VitePWA({
-            registerType: 'autoUpdate',
-            includeAssets: ['icon.svg'],
-            manifest: {
-                name: 'CertDojo',
-                short_name: 'CertDojo',
-                description: '技術士證照學習與題庫練習',
-                theme_color: '#6366f1',
-                background_color: '#0f172a',
-                display: 'standalone',
-                scope: APP_BASE,
-                start_url: APP_BASE,
-                icons: [
-                    {
-                        src: 'icon-192.png',
-                        sizes: '192x192',
-                        type: 'image/png'
-                    },
-                    {
-                        src: 'icon-512.png',
-                        sizes: '512x512',
-                        type: 'image/png'
-                    },
-                    {
-                        src: 'icon-512.png',
-                        sizes: '512x512',
-                        type: 'image/png',
-                        purpose: 'maskable'
-                    }
-                ]
-            },
-            workbox: {
-                globPatterns: ['**/*.{js,css,html,svg,png,ico,woff,woff2}', 'banks/indoor-wiring-c/offline.json'],
-                globIgnores: ['**/assets/prism/*.js', '**/404.html'],
-                maximumFileSizeToCacheInBytes: 8 * 1024 * 1024
-            }
-        })])
+        ...(MOBILE
+            ? []
+            : [
+                  VitePWA({
+                      registerType: 'autoUpdate',
+                      includeAssets: ['icon.svg'],
+                      manifest: {
+                          name: 'CertDojo',
+                          short_name: 'CertDojo',
+                          description: '技術士證照學習與題庫練習',
+                          theme_color: '#6366f1',
+                          background_color: '#0f172a',
+                          display: 'standalone',
+                          scope: APP_BASE,
+                          start_url: APP_BASE,
+                          icons: [
+                              {
+                                  src: 'icon-192.png',
+                                  sizes: '192x192',
+                                  type: 'image/png'
+                              },
+                              {
+                                  src: 'icon-512.png',
+                                  sizes: '512x512',
+                                  type: 'image/png'
+                              },
+                              {
+                                  src: 'icon-512.png',
+                                  sizes: '512x512',
+                                  type: 'image/png',
+                                  purpose: 'maskable'
+                              }
+                          ]
+                      },
+                      workbox: {
+                          globPatterns: [
+                              '**/*.{js,css,html,svg,png,ico,woff,woff2}',
+                              'banks/indoor-wiring-c/offline.json'
+                          ],
+                          globIgnores: ['**/assets/prism/*.js', '**/404.html'],
+                          maximumFileSizeToCacheInBytes: 8 * 1024 * 1024
+                      }
+                  })
+              ])
     ],
     base: APP_BASE,
     build: {

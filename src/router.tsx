@@ -73,47 +73,54 @@ function StudyShell() {
 export function AppRoutes() {
     const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
     const routes = (
-            <Routes>
-                <Route path="/" element={isMobileBuild ? <MobileHome /> : <StudyShell />} />
-                {isMobileBuild && <Route path="/study" element={<StudyShell />} />}
-                <Route
-                    path="/knowledge"
-                    element={
+        <Routes>
+            <Route path="/" element={isMobileBuild ? <MobileHome /> : <StudyShell />} />
+            {isMobileBuild && <Route path="/study" element={<StudyShell />} />}
+            <Route
+                path="/knowledge"
+                element={
+                    <Suspense fallback={pageLoadingFallback}>
+                        <KnowledgePage />
+                    </Suspense>
+                }
+            />
+            <Route
+                path="/exam"
+                element={
+                    <Suspense fallback={pageLoadingFallback}>
+                        <ExamPage />
+                    </Suspense>
+                }
+            />
+            <Route
+                path="/edit"
+                element={
+                    <ErrorBoundary fallbackMessage="Failed to load the content editor. Please refresh to try again.">
                         <Suspense fallback={pageLoadingFallback}>
-                            <KnowledgePage />
+                            <EditorPage />
                         </Suspense>
-                    }
-                />
-                <Route
-                    path="/exam"
-                    element={
+                    </ErrorBoundary>
+                }
+            />
+            <Route
+                path="*"
+                element={
+                    <ErrorBoundary fallbackMessage="Failed to load this page. Please refresh to try again.">
                         <Suspense fallback={pageLoadingFallback}>
-                            <ExamPage />
+                            <NotFoundPage />
                         </Suspense>
-                    }
-                />
-                <Route
-                    path="/edit"
-                    element={
-                        <ErrorBoundary fallbackMessage="Failed to load the content editor. Please refresh to try again.">
-                            <Suspense fallback={pageLoadingFallback}>
-                                <EditorPage />
-                            </Suspense>
-                        </ErrorBoundary>
-                    }
-                />
-                <Route
-                    path="*"
-                    element={
-                        <ErrorBoundary fallbackMessage="Failed to load this page. Please refresh to try again.">
-                            <Suspense fallback={pageLoadingFallback}>
-                                <NotFoundPage />
-                            </Suspense>
-                        </ErrorBoundary>
-                    }
-                />
-            </Routes>
+                    </ErrorBoundary>
+                }
+            />
+        </Routes>
     );
-    if (isMobileBuild) return <MobileBootstrap><HashRouter><MobileFrame>{routes}</MobileFrame></HashRouter></MobileBootstrap>;
+    if (isMobileBuild)
+        return (
+            <MobileBootstrap>
+                <HashRouter>
+                    <MobileFrame>{routes}</MobileFrame>
+                </HashRouter>
+            </MobileBootstrap>
+        );
     return <BrowserRouter basename={basename}>{routes}</BrowserRouter>;
 }

@@ -47,11 +47,13 @@ function ProfileBootstrap({profileId, children}: {profileId: string; children: R
             setReady(true);
         }
         // Schedule after hydration; StrictMode cleanup prevents stale profile writes.
-        void Promise.resolve().then(() => {
-            if (!cancelled) return load();
-        }).catch((reason: unknown) => {
-            if (!cancelled) setError(reason instanceof Error ? reason.message : String(reason));
-        });
+        void Promise.resolve()
+            .then(() => {
+                if (!cancelled) return load();
+            })
+            .catch((reason: unknown) => {
+                if (!cancelled) setError(reason instanceof Error ? reason.message : String(reason));
+            });
         return () => {
             cancelled = true;
         };
@@ -64,9 +66,19 @@ function ProfileBootstrap({profileId, children}: {profileId: string; children: R
             {error ? (
                 <>
                     <p>內建題庫載入失敗：{error}</p>
-                    <button className="btn-primary" onClick={() => {setError(''); setAttempt((n) => n + 1);}}>重試</button>
+                    <button
+                        className="btn-primary"
+                        onClick={() => {
+                            setError('');
+                            setAttempt((n) => n + 1);
+                        }}
+                    >
+                        重試
+                    </button>
                 </>
-            ) : <p>正在載入手機內建題庫…</p>}
+            ) : (
+                <p>正在載入手機內建題庫…</p>
+            )}
         </main>
     );
 }
@@ -74,6 +86,15 @@ function ProfileBootstrap({profileId, children}: {profileId: string; children: R
 export function MobileBootstrap({children}: {children: ReactNode}) {
     const hydrated = useSyncExternalStore(subscribeHydration, useQuizStore.persist.hasHydrated);
     const profileId = useQuizStore((state) => state.activeProfileId);
-    if (!hydrated) return <p className="p-6" role="status">正在讀取學習紀錄…</p>;
-    return <ProfileBootstrap key={profileId} profileId={profileId}>{children}</ProfileBootstrap>;
+    if (!hydrated)
+        return (
+            <p className="p-6" role="status">
+                正在讀取學習紀錄…
+            </p>
+        );
+    return (
+        <ProfileBootstrap key={profileId} profileId={profileId}>
+            {children}
+        </ProfileBootstrap>
+    );
 }

@@ -24,7 +24,7 @@ function verified(bytes, asset) {
 }
 // Restore the exact PNGs already included in the committed pilot, if present.
 const pilot = await read('pilot.json');
-const pilotSubjects = Array.isArray(pilot) ? pilot : pilot.subject ? [pilot.subject] : pilot.subjects ?? [];
+const pilotSubjects = Array.isArray(pilot) ? pilot : pilot.subject ? [pilot.subject] : (pilot.subjects ?? []);
 const pilotImages = new Map();
 for (const q of pilotSubjects.flatMap((subject) => subject.topics.flatMap((topic) => topic.questions))) {
     for (const image of [...(q.promptImages ?? []), ...(q.choiceImages ?? [])]) {
@@ -100,7 +100,8 @@ await Promise.all(
 // Publish local originals only after every required path has been verified.
 if (process.argv.includes('--vendor')) {
     await mkdir(vendor, {recursive: true});
-    for (const sha of jobs.keys()) await writeFile(resolve(vendor, sha + '.png'), await readFile(resolve(cache, sha + '.png')));
+    for (const sha of jobs.keys())
+        await writeFile(resolve(vendor, sha + '.png'), await readFile(resolve(cache, sha + '.png')));
     console.log('Vendored ' + jobs.size + ' verified original PNG blobs');
 }
 const subjects = buildOfflineBank(bank, learning, manifest, embedded);

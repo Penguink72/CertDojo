@@ -25,7 +25,13 @@ const www = resolve(mobile, 'www');
 await rm(www, {recursive: true, force: true});
 await cp(dist, www, {recursive: true});
 // Source transcription and audits remain in git; the phone needs only the usable banks.
-for (const name of ['source-questions.json', 'bank-template.json', 'assets-manifest.json', 'learning.json', 'pilot-source.json']) {
+for (const name of [
+    'source-questions.json',
+    'bank-template.json',
+    'assets-manifest.json',
+    'learning.json',
+    'pilot-source.json'
+]) {
     await rm(resolve(www, 'banks/indoor-wiring-c', name), {force: true});
 }
 await rm(resolve(www, '404.html'), {force: true});
@@ -51,8 +57,11 @@ if (!platform) {
 run(process.execPath, [cap, 'sync', 'android'], mobile);
 const gradle = resolve(android, 'app/build.gradle');
 const original = await readFile(gradle, 'utf8');
-const updated = original.replace(/versionCode\s+\d+/, 'versionCode 1').replace(/versionName\s+["'][^"']*["']/, 'versionName "0.1.0"');
-if (!updated.includes('versionCode 1') || !updated.includes('versionName "0.1.0"')) throw Error('unexpected Android template');
+const updated = original
+    .replace(/versionCode\s+\d+/, 'versionCode 1')
+    .replace(/versionName\s+["'][^"']*["']/, 'versionName "0.1.0"');
+if (!updated.includes('versionCode 1') || !updated.includes('versionName "0.1.0"'))
+    throw Error('unexpected Android template');
 await writeFile(gradle, updated);
 // Use the existing app icon for the generated shell's launcher artwork.
 const res = resolve(android, 'app/src/main/res');
