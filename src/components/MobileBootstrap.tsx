@@ -42,7 +42,7 @@ function ProfileBootstrap({profileId, children}: {profileId: string; children: R
             if (cancelled) return;
             const latest = useQuizStore.getState();
             if (latest.activeProfileId !== profileId) return;
-            latest.markSampleDataSeeded();
+            if (!latest.settings.sampleDataSeeded) latest.markSampleDataSeeded();
             if (!latest.profiles[profileId]?.session.subjectId) latest.startSession('indoor-wiring-c');
             setReady(true);
         }

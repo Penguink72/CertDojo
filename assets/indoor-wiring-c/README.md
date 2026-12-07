@@ -1,0 +1,2 @@
+# Original image cache
+Only PNG bytes matching the pinned Git blob SHA and size in public/banks/indoor-wiring-c/assets-manifest.json may be stored here. Source: official Taiwan skills-certification public question banks, as transcribed/cropped by Level Up (JaredSong/levelup-tw, pinned commit 14cfc25ba23777b11d1ab8a9ea9ff55e85f58393). No newly drawn substitute images. Run node scripts/prepare-offline-bank.mjs --vendor to recover and preserve a complete verified set; source image reuse remains subject to original source terms.

@@ -1,0 +1,59 @@
+name: Android candidate preparation
+on:
+  push:
+    branches: [feat/cd-a0-a2]
+permissions:
+  contents: write
+jobs:
+  prepare:
+    if: github.repository == 'Penguink72/CertDojo' && contains(github.event.head_commit.message, '[mobile-prepare-once]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: feat/cd-a0-a2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.x'
+      - run: npm ci
+      - run: npm install --prefix mobile --package-lock-only --ignore-scripts --no-audit --no-fund
+      - run: npm run format
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run type-check
+      - name: Recover and preserve original image assets
+        id: images
+        continue-on-error: true
+        run: node scripts/prepare-offline-bank.mjs --vendor
+      - name: Save formatting, lockfile and only fully verified images
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --check
+          git rm .github/workflows/mobile-prepare-once.yml
+          git add -u
+          git add mobile/package-lock.json
+          if [ "${{ steps.images.outcome }}" = "success" ]; then
+            git add assets/indoor-wiring-c
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Normalize mobile candidate, lock Capacitor and preserve recovered originals"
+          git push origin HEAD:refs/heads/feat/cd-a0-a2
+      - name: Require complete original bank before Android build
+        if: steps.images.outcome != 'success'
+        run: exit 1
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
+      - run: npm run build:android:debug
+      - name: Check APK contains original bank and is signed (no artifact upload)
+        run: |
+          APK=mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          test -s "$APK"
+          unzip -l "$APK" | grep 'assets/public/banks/indoor-wiring-c/offline.json'
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify "$APK"
+          sha256sum "$APK"
+          ls -lh "$APK"
