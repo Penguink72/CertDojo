@@ -1,4 +1,4 @@
-import type {Question, QuestionProgress, Subject, StudyMode} from '../types';
+import type {Question, QuestionProgress, Subject, StudyMode, LearningFilter} from '../types';
 import {shuffleArray} from './array';
 
 export const calculateMastery = (questions: Question[], progressMap: Record<string, QuestionProgress>): number => {
@@ -7,10 +7,21 @@ export const calculateMastery = (questions: Question[], progressMap: Record<stri
     return Math.round((masteredCount / questions.length) * 100);
 };
 
-export const getActiveQuestions = (subject: Subject, selectedTopicIds: string[]): Question[] => {
+export const getActiveQuestions = (
+    subject: Subject,
+    selectedTopicIds: string[],
+    learningFilter: LearningFilter = 'all'
+): Question[] => {
     const effectiveTopicIds = selectedTopicIds.length > 0 ? selectedTopicIds : subject.topics.map((t) => t.id);
 
-    return subject.topics.filter((t) => effectiveTopicIds.includes(t.id)).flatMap((t) => t.questions);
+    return subject.topics
+        .filter((t) => effectiveTopicIds.includes(t.id))
+        .flatMap((t) => t.questions)
+        .filter(
+            (q) =>
+                learningFilter === 'all' ||
+                (learningFilter === 'unclassified' ? !q.learningLevel : q.learningLevel === learningFilter)
+        );
 };
 
 export const generateQueue = (

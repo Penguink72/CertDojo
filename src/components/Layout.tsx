@@ -73,7 +73,7 @@ export const Layout: React.FC<LayoutProps> = ({leftSidebar, center, rightSidebar
     }, [mobileDrawerOpen, leftSidebarVisible, rightSidebarVisible, closeSidebars]);
 
     return (
-        <div className="min-h-screen bg-slate-50 dark:bg-slate-900 flex flex-col overflow-hidden relative">
+        <div className="certdojo-study-layout min-h-screen bg-slate-50 dark:bg-slate-900 flex flex-col overflow-hidden relative">
             {animatedBackground && <AnimatedBackground />}
 
             <header className="lg:hidden fixed top-0 left-0 right-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-700">
@@ -93,7 +93,7 @@ export const Layout: React.FC<LayoutProps> = ({leftSidebar, center, rightSidebar
                     <div className="flex items-center gap-2">
                         <Logo size={28} />
                         <h1 className="text-lg font-semibold bg-gradient-to-r from-indigo-600 to-indigo-400 bg-clip-text text-transparent">
-                            ReQuizle
+                            CertDojo
                         </h1>
                     </div>
 
@@ -118,13 +118,13 @@ export const Layout: React.FC<LayoutProps> = ({leftSidebar, center, rightSidebar
                         animate={{opacity: 1}}
                         exit={{opacity: 0}}
                         transition={{duration: 0.2}}
-                        className="fixed inset-0 bg-black/50 backdrop-blur-sm z-20 lg:hidden"
+                        className="certdojo-study-overlay fixed inset-0 bg-black/50 backdrop-blur-sm z-20 lg:hidden"
                         onClick={closeSidebars}
                     />
                 )}
             </AnimatePresence>
 
-            <div className="flex flex-1 lg:flex-row pt-14 lg:pt-0 relative">
+            <div className="certdojo-study-body flex flex-1 lg:flex-row pt-14 lg:pt-0 relative">
                 <AnimatePresence initial={false}>
                     {leftSidebarVisible && (
                         <motion.div
@@ -139,7 +139,7 @@ export const Layout: React.FC<LayoutProps> = ({leftSidebar, center, rightSidebar
                             aria-label="Subjects panel"
                             className={clsx(
                                 'bg-white dark:bg-slate-900 lg:bg-white/85 lg:dark:bg-slate-900/85 backdrop-blur-md border-r border-slate-200 dark:border-slate-700 shrink-0 overflow-hidden',
-                                'fixed lg:relative z-[35]',
+                                'certdojo-study-drawer fixed lg:relative z-[35]',
                                 'top-14 lg:top-0 left-0',
                                 'w-[85vw] max-w-[320px] lg:w-auto',
                                 'h-[calc(100vh-3.5rem)] lg:h-screen'
@@ -151,7 +151,7 @@ export const Layout: React.FC<LayoutProps> = ({leftSidebar, center, rightSidebar
                 </AnimatePresence>
 
                 <main
-                    className="flex-1 relative z-0 lg:z-10 flex flex-col min-h-[calc(100vh-3.5rem)] lg:min-h-screen lg:h-screen overflow-hidden"
+                    className="certdojo-study-center flex-1 relative z-0 lg:z-10 flex flex-col min-h-[calc(100vh-3.5rem)] lg:min-h-screen lg:h-screen overflow-hidden"
                     inert={mobileDrawerOpen}
                 >
                     {center}
@@ -171,7 +171,7 @@ export const Layout: React.FC<LayoutProps> = ({leftSidebar, center, rightSidebar
                             aria-label="Tools panel"
                             className={clsx(
                                 'bg-white dark:bg-slate-900 lg:bg-white/85 lg:dark:bg-slate-900/85 backdrop-blur-md border-l border-slate-200 dark:border-slate-700 shrink-0 overflow-hidden',
-                                'fixed lg:relative z-[35]',
+                                'certdojo-study-drawer fixed lg:relative z-[35]',
                                 'top-14 lg:top-0 right-0',
                                 'w-[85vw] max-w-[320px] lg:w-auto',
                                 'h-[calc(100vh-3.5rem)] lg:h-screen'

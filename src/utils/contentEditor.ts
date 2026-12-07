@@ -58,8 +58,17 @@ export function createEmptyQuestion(topicId: string, type: QuestionType): Questi
  * choices and correct answers when switching between multiple choice and multiple answer.
  */
 export function migrateQuestionShape(prev: Question, newType: QuestionType, topicId: string): Question {
-    const base = {id: prev.id, topicId, prompt: prev.prompt, explanation: prev.explanation, media: prev.media};
+    const base = {
+        id: prev.id,
+        topicId,
+        prompt: prev.prompt,
+        explanation: prev.explanation,
+        media: prev.media,
+        ...(prev.promptImages ? {promptImages: prev.promptImages} : {})
+    };
     const choices = prev.type === 'multiple_choice' || prev.type === 'multiple_answer' ? [...prev.choices] : null;
+    const choiceImages =
+        prev.type === 'multiple_choice' || prev.type === 'multiple_answer' ? prev.choiceImages : undefined;
     const correctIndices =
         prev.type === 'multiple_choice'
             ? [prev.answerIndex]
@@ -75,14 +84,16 @@ export function migrateQuestionShape(prev: Question, newType: QuestionType, topi
                 ...base,
                 type: 'multiple_choice',
                 choices: choices ?? ['', '', '', ''],
-                answerIndex: correctIndices[0] ?? 0
+                answerIndex: correctIndices[0] ?? 0,
+                ...(choiceImages ? {choiceImages: [...choiceImages]} : {})
             };
         case 'multiple_answer':
             return {
                 ...base,
                 type: 'multiple_answer',
                 choices: choices ?? ['', '', ''],
-                answerIndices: [...correctIndices]
+                answerIndices: [...correctIndices],
+                ...(choiceImages ? {choiceImages: [...choiceImages]} : {})
             };
         case 'keywords':
             return {

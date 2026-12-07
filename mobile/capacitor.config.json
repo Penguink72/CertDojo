@@ -1,0 +1,13 @@
+{
+    "appId": "com.penguink72.certdojo",
+    "appName": "CertDojo",
+    "webDir": "www",
+    "server": {
+        "hostname": "localhost",
+        "androidScheme": "https"
+    },
+    "android": {
+        "allowMixedContent": false,
+        "zoomEnabled": true
+    }
+}

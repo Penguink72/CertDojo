@@ -2,3 +2,10 @@ coverage
 dist
 package-lock.json
 *.md
+
+public/banks/indoor-wiring-c/offline.json
+public/banks/indoor-wiring-c/offline.json.tmp
+generated
+
+mobile/android
+mobile/www

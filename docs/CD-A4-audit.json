@@ -1,0 +1,336 @@
+{
+    "history": "2026-11-23 exported study discussion; educational annotations only",
+    "sourceRevision": "007003A13",
+    "classified": 550,
+    "remaining": 68,
+    "levelCounts": {
+        "L1": 412,
+        "L2": 124,
+        "L3": 14
+    },
+    "curatedExplanations": 19,
+    "answerIndexMismatches": [],
+    "unconfirmed": [
+        {
+            "id": "00700-01-001",
+            "line": 5268,
+            "reason": "no explicit level"
+        },
+        {
+            "id": "00700-01-002",
+            "line": 5269,
+            "reason": "no explicit level"
+        },
+        {
+            "id": "00700-01-003",
+            "line": 5270,
+            "reason": "no explicit level"
+        },
+        {
+            "id": "00700-01-005",
+            "line": 5272,
+            "reason": "no explicit level"
+        },
+        {
+            "id": "00700-01-006",
+            "line": 5273,
+            "reason": "no explicit level"
+        },
+        {
+            "id": "00700-01-007",
+            "line": 5274,
+            "reason": "no explicit level"
+        },
+        {
+            "id": "00700-01-008",
+            "line": 5275,
+            "reason": "no explicit level"
+        },
+        {
+            "id": "00700-01-009",
+            "line": 5276,
+            "reason": "no explicit level"
+        },
+        {
+            "id": "00700-01-010",
+            "line": 5277,
+            "reason": "no explicit level"
+        },
+        {
+            "id": "00700-01-011",
+            "line": 5298,
+            "reason": "no explicit level"
+        },
+        {
+            "id": "00700-01-012",
+            "line": 5299,
+            "reason": "no explicit level"
+        },
+        {
+            "id": "00700-01-013",
+            "line": 5300,
+            "reason": "no explicit level"
+        },
+        {
+            "id": "00700-01-014",
+            "line": 5301,
+            "reason": "no explicit level"
+        },
+        {
+            "id": "00700-01-015",
+            "line": 5302,
+            "reason": "no explicit level"
+        },
+        {
+            "id": "00700-01-016",
+            "line": 5303,
+            "reason": "no explicit level"
+        },
+        {
+            "id": "00700-01-017",
+            "line": 5304,
+            "reason": "no explicit level"
+        },
+        {
+            "id": "00700-01-018",
+            "line": 5305,
+            "reason": "no explicit level"
+        },
+        {
+            "id": "00700-01-019",
+            "line": 5306,
+            "reason": "no explicit level"
+        },
+        {
+            "id": "00700-01-020",
+            "line": 5307,
+            "reason": "no explicit level"
+        },
+        {
+            "id": "00700-02-001",
+            "line": 5873,
+            "reason": "answer wording not directly matched"
+        },
+        {
+            "id": "00700-02-013",
+            "line": 5883,
+            "reason": "answer wording not directly matched"
+        },
+        {
+            "id": "00700-02-017",
+            "line": 5887,
+            "reason": "answer wording not directly matched"
+        },
+        {
+            "id": "00700-02-021",
+            "line": 5897,
+            "reason": "answer wording not directly matched"
+        },
+        {
+            "id": "00700-02-022",
+            "line": 5898,
+            "reason": "answer wording not directly matched"
+        },
+        {
+            "id": "00700-02-032",
+            "line": 5908,
+            "reason": "answer wording not directly matched"
+        },
+        {
+            "id": "00700-03-006",
+            "line": 6121,
+            "reason": "answer wording not directly matched"
+        },
+        {
+            "id": "00700-03-014",
+            "line": 6146,
+            "reason": "answer wording not directly matched"
+        },
+        {
+            "id": "00700-04-011",
+            "line": 6860,
+            "reason": "answer wording not directly matched"
+        },
+        {
+            "id": "00700-04-028",
+            "line": 6984,
+            "reason": "answer wording not directly matched"
+        },
+        {
+            "id": "00700-05-008",
+            "line": 7181,
+            "reason": "answer wording not directly matched"
+        },
+        {
+            "id": "00700-06-001",
+            "line": 7399,
+            "reason": "no explicit level"
+        },
+        {
+            "id": "00700-06-002",
+            "line": 7400,
+            "reason": "no explicit level"
+        },
+        {
+            "id": "00700-06-003",
+            "line": 7401,
+            "reason": "no explicit level"
+        },
+        {
+            "id": "00700-06-004",
+            "line": 7402,
+            "reason": "no explicit level"
+        },
+        {
+            "id": "00700-06-005",
+            "line": 7403,
+            "reason": "no explicit level"
+        },
+        {
+            "id": "00700-06-006",
+            "line": 7404,
+            "reason": "no explicit level"
+        },
+        {
+            "id": "00700-06-007",
+            "line": 7405,
+            "reason": "no explicit level"
+        },
+        {
+            "id": "00700-06-008",
+            "line": 7406,
+            "reason": "no explicit level"
+        },
+        {
+            "id": "00700-06-009",
+            "line": 7407,
+            "reason": "no explicit level"
+        },
+        {
+            "id": "00700-06-010",
+            "line": 7408,
+            "reason": "no explicit level"
+        },
+        {
+            "id": "00700-06-022",
+            "line": 7510,
+            "reason": "answer wording not directly matched"
+        },
+        {
+            "id": "00700-08-012",
+            "line": 8108,
+            "reason": "answer wording not directly matched"
+        },
+        {
+            "id": "00700-08-017",
+            "line": 8126,
+            "reason": "answer wording not directly matched"
+        },
+        {
+            "id": "00700-08-025",
+            "line": 8168,
+            "reason": "answer wording not directly matched"
+        },
+        {
+            "id": "00700-10-006",
+            "line": 8625,
+            "reason": "answer wording not directly matched"
+        },
+        {
+            "id": "00700-10-009",
+            "line": 8628,
+            "reason": "answer wording not directly matched"
+        },
+        {
+            "id": "00700-11-004",
+            "line": 8974,
+            "reason": "answer wording not directly matched"
+        },
+        {
+            "id": "00700-11-028",
+            "line": 9144,
+            "reason": "answer wording not directly matched"
+        },
+        {
+            "id": "00700-15-005",
+            "line": 11028,
+            "reason": "answer wording not directly matched"
+        },
+        {
+            "id": "00700-15-038",
+            "line": 11137,
+            "reason": "answer wording not directly matched"
+        },
+        {
+            "id": "00700-16-011",
+            "line": 11485,
+            "reason": "conflicting levels"
+        },
+        {
+            "id": "00700-17-005",
+            "line": 11649,
+            "reason": "answer wording not directly matched"
+        },
+        {
+            "id": "00700-18-004",
+            "line": 12056,
+            "reason": "answer wording not directly matched"
+        },
+        {
+            "id": "00700-18-006",
+            "line": 12058,
+            "reason": "answer wording not directly matched"
+        },
+        {
+            "id": "00700-18-018",
+            "line": 12127,
+            "reason": "answer wording not directly matched"
+        },
+        {
+            "id": "00700-18-021",
+            "line": 12283,
+            "reason": "answer wording not directly matched"
+        },
+        {
+            "id": "00700-18-025",
+            "line": 12287,
+            "reason": "answer wording not directly matched"
+        },
+        {
+            "id": "00700-19-004",
+            "line": 12467,
+            "reason": "answer wording not directly matched"
+        },
+        {
+            "id": "00700-19-009",
+            "line": 12472,
+            "reason": "answer wording not directly matched"
+        },
+        {
+            "id": "00700-19-010",
+            "line": 12473,
+            "reason": "answer wording not directly matched"
+        },
+        {
+            "id": "00700-19-011",
+            "line": 12514,
+            "reason": "answer wording not directly matched"
+        },
+        {
+            "id": "00700-19-012",
+            "line": 12515,
+            "reason": "answer wording not directly matched"
+        },
+        {
+            "id": "00700-19-017",
+            "line": 12520,
+            "reason": "answer wording not directly matched"
+        },
+        {
+            "id": "00700-19-019",
+            "line": 12522,
+            "reason": "answer wording not directly matched"
+        }
+    ],
+    "note": "Classification is provisional; only reviewed formula examples carry explanations. Original question and answer never overwritten."
+}

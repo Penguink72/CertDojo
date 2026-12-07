@@ -1,0 +1,7 @@
+# B1/A6 acceptance
+
+- Candidate commit abfe2db: nine knowledge tests and three offline-bank structure tests 12/12 passed in independent JS runtime by reading committed modules and adapting Node test/assert harness. Initial offline-bank-core syntax error fixed before passing. Real Node runner, TypeScript, formatting, browser and deployment are not verified.
+- B1: form and JSON editing, explicit formula directions, local per-profile storage, concept links, safe arithmetic, original 15 numerical labs. User confirms units/conditions; no symbolic isolation, dimension inference, official answer override or full knowledge graph.
+- A6: 141 pinned paths / 121 unique blobs, 3,292,464 bytes counting path duplicates. Sample 3 assets fetched via GitHub connector and checked against Git blob metadata, decoded base64 byte count and PNG header: 3/3 passed. All paths exist; 121 full downloads and actual hash verification still need npm run prepare:bank. Test uses mocked PNG payloads, not full data.
+- Local git network lookup still fails (Could not resolve host: github.com). CI complete run not confirmed. No main merge, no public deployment. Pages workflow prepared for manual main release after verification; complete bank generated at build time, not stored in git.
+- Next: npm ci; npm run format (review diff); npm run lint; npm run format:check; npm run type-check; npm run test:import; npm run test:exam; npm run test:reasoning; npm run test:knowledge; npm run test:offline; npm test; npm run build; mobile PWA first install/offline test. Then publish verified candidate.

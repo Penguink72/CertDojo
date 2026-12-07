@@ -1,4 +1,5 @@
 import React, {useRef, useState} from 'react';
+import {IndoorWiringBankInstall} from './IndoorWiringBankInstall';
 import {clsx} from 'clsx';
 import {AlertCircle, ExternalLink, Upload} from 'lucide-react';
 import {IMPORT_FILE_TYPES, type useImportWorkflow} from './useImportWorkflow';
@@ -48,6 +49,7 @@ export const ImportPanel: React.FC<ImportPanelProps> = ({
 
     return (
         <>
+            <IndoorWiringBankInstall />
             <div className="bg-blue-50 dark:bg-blue-900/20 p-3 rounded-lg text-sm text-blue-700 dark:text-blue-300 space-y-2">
                 <div className="flex items-start gap-2">
                     <AlertCircle size={18} className="mt-0.5 shrink-0" />
@@ -61,6 +63,13 @@ export const ImportPanel: React.FC<ImportPanelProps> = ({
                 >
                     <ExternalLink size={14} />
                     View JSON format documentation
+                </a>
+                <a
+                    href={`${import.meta.env.BASE_URL}banks/indoor-wiring-c/pilot.json`}
+                    download="certdojo-indoor-wiring-c-pilot.json"
+                    className="block font-medium underline"
+                >
+                    下載丙級室內配線試用題（再選擇檔案匯入）
                 </a>
             </div>
 
