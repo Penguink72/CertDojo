@@ -1,9 +1,13 @@
-import {BrowserRouter, Route, Routes} from 'react-router-dom';
+import {BrowserRouter, HashRouter, Route, Routes} from 'react-router-dom';
 import {lazy, Suspense, useEffect} from 'react';
 import {Layout} from './components/Layout';
 import {ErrorBoundary} from './components/ErrorBoundary';
 import {useQuizStore} from './store/useQuizStore';
 import {SAMPLE_SUBJECTS} from './sampleSubjects';
+import {isMobileBuild} from './cert/mobile/platform';
+import {MobileBootstrap} from './components/MobileBootstrap';
+import {MobileFrame} from './components/MobileFrame';
+import {MobileHome} from './pages/MobileHome';
 
 const LeftSidebar = lazy(() => import('./components/LeftSidebar').then((module) => ({default: module.LeftSidebar})));
 const CenterArea = lazy(() => import('./components/CenterArea').then((module) => ({default: module.CenterArea})));
@@ -22,7 +26,7 @@ function StudyShell() {
     const subjects = profiles[activeProfileId]?.subjects || [];
 
     useEffect(() => {
-        if (!settings.sampleDataSeeded && subjects.length === 0) {
+        if (!isMobileBuild && !settings.sampleDataSeeded && subjects.length === 0) {
             const baseUrl = window.location.origin + import.meta.env.BASE_URL;
             const subjectsWithAbsoluteMedia = SAMPLE_SUBJECTS.map((subject) => ({
                 ...subject,
@@ -68,10 +72,10 @@ function StudyShell() {
 
 export function AppRoutes() {
     const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
-    return (
-        <BrowserRouter basename={basename}>
+    const routes = (
             <Routes>
-                <Route path="/" element={<StudyShell />} />
+                <Route path="/" element={isMobileBuild ? <MobileHome /> : <StudyShell />} />
+                {isMobileBuild && <Route path="/study" element={<StudyShell />} />}
                 <Route
                     path="/knowledge"
                     element={
@@ -109,6 +113,7 @@ export function AppRoutes() {
                     }
                 />
             </Routes>
-        </BrowserRouter>
     );
+    if (isMobileBuild) return <MobileBootstrap><HashRouter><MobileFrame>{routes}</MobileFrame></HashRouter></MobileBootstrap>;
+    return <BrowserRouter basename={basename}>{routes}</BrowserRouter>;
 }

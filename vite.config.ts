@@ -10,7 +10,8 @@ function normalizeAppBase(value: string | undefined): string {
 }
 
 /** Must match `manifest.scope` / `start_url` and end with `/` (Vite convention). */
-const APP_BASE = normalizeAppBase(
+const MOBILE = process.env.VITE_CERTDOJO_MOBILE === '1';
+const APP_BASE = MOBILE ? '/' : normalizeAppBase(
     process.env.VITE_APP_BASE ?? (process.env.NODE_ENV === 'production' ? '/CertDojo/' : '/')
 );
 
@@ -45,7 +46,7 @@ export default defineConfig({
     plugins: [
         ...(APP_BASE === '/' ? [] : [canonicalBaseTrailingSlashRedirect()]),
         react(),
-        VitePWA({
+        ...(MOBILE ? [] : [VitePWA({
             registerType: 'autoUpdate',
             includeAssets: ['icon.svg'],
             manifest: {
@@ -81,7 +82,7 @@ export default defineConfig({
                 globIgnores: ['**/assets/prism/*.js', '**/404.html'],
                 maximumFileSizeToCacheInBytes: 8 * 1024 * 1024
             }
-        })
+        })])
     ],
     base: APP_BASE,
     build: {

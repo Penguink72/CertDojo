@@ -39,3 +39,7 @@ test-data/
 # Generated complete bank (build output, not a second committed copy)
 /public/banks/indoor-wiring-c/offline.json
 /public/banks/indoor-wiring-c/offline.json.tmp
+
+# Generated Android wrapper and bundled web assets
+/mobile/android/
+/mobile/www/

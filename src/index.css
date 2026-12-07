@@ -231,3 +231,48 @@
         animation: none;
     }
 }
+
+/* The Android shell owns the viewport; existing sidebars stay inside the study area. */
+.certdojo-native {
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+    overflow: hidden;
+}
+.certdojo-mobile-content {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+}
+.certdojo-mobile-nav {
+    display: flex;
+    flex: none;
+}
+.certdojo-native .certdojo-study-layout {
+    min-height: 0;
+    height: 100%;
+}
+.certdojo-native .certdojo-study-layout > header {
+    position: relative;
+    flex: none;
+}
+.certdojo-native .certdojo-study-body {
+    min-height: 0;
+    padding-top: 0;
+}
+.certdojo-native .certdojo-study-center {
+    min-height: 0;
+    height: 100%;
+}
+@media (max-width: 1023px) {
+    .certdojo-native .certdojo-study-drawer {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        height: 100%;
+    }
+    .certdojo-native .certdojo-study-overlay {
+        position: absolute;
+    }
+}

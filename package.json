@@ -26,7 +26,9 @@
         "test:knowledge": "node --test scripts/knowledge.node-check.mjs",
         "prepare:bank": "node scripts/prepare-offline-bank.mjs",
         "prebuild": "npm run prepare:bank",
-        "test:offline": "node --test scripts/offline-bank.node-check.mjs"
+        "test:offline": "node --test scripts/offline-bank.node-check.mjs",
+        "prepare:android": "node scripts/prepare-android.mjs",
+        "build:android:debug": "node scripts/prepare-android.mjs --assemble"
     },
     "dependencies": {
         "canvas-confetti": "^1.9.4",

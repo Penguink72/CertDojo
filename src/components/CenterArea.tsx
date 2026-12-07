@@ -37,8 +37,8 @@ export const CenterArea: React.FC = () => {
                 <div className="w-24 h-24 bg-indigo-100 dark:bg-indigo-900/30 rounded-full flex items-center justify-center mb-6">
                     <ListOrdered size={40} className="text-indigo-400 dark:text-indigo-500" />
                 </div>
-                <h2 className="text-xl font-semibold text-slate-700 dark:text-slate-200 mb-2">Ready to study?</h2>
-                <p>Select a subject from the sidebar to begin.</p>
+                <h2 className="text-xl font-semibold text-slate-700 dark:text-slate-200 mb-2">選擇科目開始練習</h2>
+                <p>從左側選單選擇科目、章節及分級。</p>
                 <Link to="/exam" className="btn-primary mt-4">
                     模擬考試
                 </Link>
@@ -55,7 +55,7 @@ export const CenterArea: React.FC = () => {
                 <div className="w-24 h-24 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mb-6 text-green-600 dark:text-green-400">
                     <CheckCircle2 size={40} />
                 </div>
-                <h2 className="text-2xl font-bold text-slate-800 dark:text-slate-100 mb-2">All caught up!</h2>
+                <h2 className="text-2xl font-bold text-slate-800 dark:text-slate-100 mb-2">本輪練習完成</h2>
                 <p className="text-slate-500 dark:text-slate-400 max-w-md mb-8">
                     You've mastered all the selected questions. Great job! You can include mastered questions to keep
                     practicing or select different topics.
@@ -108,7 +108,7 @@ export const CenterArea: React.FC = () => {
     return (
         <div className="flex-1 flex flex-col h-full">
             <div className="shrink-0 p-4 md:p-6 flex justify-between items-center bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm border-b border-slate-100 dark:border-slate-700 z-20">
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-2">
                     <Link to="/exam" className="text-sm font-medium underline">
                         模擬考試
                     </Link>
@@ -120,7 +120,7 @@ export const CenterArea: React.FC = () => {
                             {currentTopic.name}
                         </span>
                     )}
-                    <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Queue: {queueCount}</span>
+                    <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">剩餘：{queueCount}</span>
                 </div>
 
                 <button
